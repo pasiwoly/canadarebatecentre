@@ -121,7 +121,7 @@
         <input type="text" placeholder="Joe" required>
 
         <label>Job address</label>
-        <input type="text" placeholder="Start typing the address..." autocomplete="address-line1" required>
+        <input type="text" id="jobAddress" placeholder="Start typing the address..." autocomplete="address-line1" required>
 
         <label>Estimated install amount</label>
         <input type="text" placeholder="$12,000" required>
@@ -141,5 +141,5 @@
       </div>
     </div>
   </main>
-</body>
+<script>function initCRCAddressAutocomplete(){document.querySelectorAll('#jobAddress,#clientAddress,#address,input[placeholder="Home address"],input[placeholder="Start typing the address..."]').forEach(function(el){if(!el.dataset.crcAutocomplete&&window.google&&google.maps&&google.maps.places){el.dataset.crcAutocomplete='1';new google.maps.places.Autocomplete(el,{componentRestrictions:{country:'ca'},types:['address'],fields:['formatted_address','address_components','geometry','name']});}});}</script><script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCDa0athVO46TQvt3_Ucf6AP4L7WLlpwjI&libraries=places&callback=initCRCAddressAutocomplete" async defer></script></body>
 </html>
