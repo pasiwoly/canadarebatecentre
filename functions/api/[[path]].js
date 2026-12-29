@@ -38,7 +38,7 @@ export async function onRequest(context) {
   const db = env.DB;
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   try { await ensureTables(db); } catch (e) { return json({ ok: false, error: "Database unavailable." }, 503); }
-  if (request.method === "GET" && path === "/api/health") return json({ ok: true, service: "canadarebatecentre-api", terms_version: TERMS_VERSION });
+  if (request.method === "GET" && path === "/api/health") return json({ ok: true, service: "canadarebatecentre-api", terms_version: TERMS_VERSION, notify_bound: !!env.NOTIFY, notify_fetch: !!(env.NOTIFY && env.NOTIFY.fetch) });
   if (request.method === "GET" && path.startsWith("/api/job/")) {
     const t = decodeURIComponent(path.slice("/api/job/".length));
     if (!/^[a-f0-9]{32,64}$/i.test(t)) return json({ ok: false, error: "Invalid link." }, 400);
