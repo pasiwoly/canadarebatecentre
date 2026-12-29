@@ -437,10 +437,6 @@ function initMapLegacyUnused() {
     </div>
   </footer>
 <script>
-});
-  }
-}
-</script>
   function showClientForm() {
     const amount = document.querySelector('input[name="amount"]').value.replace(/[^0-9.]/g, '') || '10000';
     document.getElementById('clientAmount').value = '$' + Number(amount).toLocaleString();
@@ -522,9 +518,6 @@ function initMapLegacyUnused() {
     document.getElementById('visaFields').style.display = method === 'visa' ? 'block' : 'none';
     document.getElementById('bankFields').style.display = method === 'bank' ? 'block' : 'none';
   }
-});
-  }
-}
 </script>
 </body>
 </html>
