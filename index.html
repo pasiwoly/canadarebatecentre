@@ -219,17 +219,22 @@
   }
 }
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd154BAR1LmdLuBh7rR7XjuMk6_srOfWk&libraries=places&callback=initAutocomplete" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd154BAR1LmdLuBh7rR7XjuMk6_srOfWk&libraries=places&v=weekly" async defer></script>
 <script>
 function initAutocomplete() {
   const input = document.getElementById('jobAddress');
-  if (input && window.google) {
-    new google.maps.places.Autocomplete(input, {
-      types: ['address'],
-      componentRestrictions: { country: 'ca' }
-    });
+  if (input && window.google && google.maps.places) {
+    try {
+      const autocomplete = new google.maps.places.Autocomplete(input, {
+        types: ['address'],
+        componentRestrictions: { country: 'ca' }
+      });
+    } catch(e) {
+      console.log('Autocomplete not available yet');
+    }
   }
 }
+window.addEventListener('load', initAutocomplete);
 </script>
 </head>
 <body>
