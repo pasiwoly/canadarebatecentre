@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin — Canada Rebate Centre</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f6f7f6;color:#14201a}main{max-width:1200px;margin:0 auto;padding:28px 18px 60px}h1{margin:0 0 6px}h2{margin:34px 0 10px}.card{background:#fff;border:1px solid #dde5de;border-radius:12px;padding:16px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #e5ebe6;vertical-align:top;white-space:nowrap}th{background:#eef5ef}#msg{padding:14px;border-radius:10px;background:#fff3cd}button{padding:9px 14px;border:0;border-radius:8px;background:#14532d;color:#fff;cursor:pointer}</style></head>
+<body><main><h1>Canada Rebate Centre — Admin</h1><p>Applications, contractor jobs, and payment authorizations. Protected by Cloudflare Access.</p>
+<p><button id="refresh">Refresh</button> <button id="deltest" style="background:#7f1d1d">Delete TEST records</button></p>
+<div id="msg">Loading…</div><div id="out"></div></main>
+<script>
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function table(title,rows,cols){if(!rows||!rows.length)return '<h2>'+title+'</h2><div class="card">No records yet.</div>';return '<h2>'+title+' ('+rows.length+')</h2><div class="card"><table><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(c[1](r))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+const money=v=>v==null?'':'$'+Number(v).toFixed(2);
+async function load(){
+ const msg=document.getElementById('msg');msg.style.display='block';msg.textContent='Loading…';
+ try{const r=await fetch('/api/admin');const d=await r.json();
+  if(!r.ok||!d.ok)throw new Error(d.error||'Unauthorized');
+  msg.style.display='none';
+  document.getElementById('out').innerHTML=
+   table('Applications',d.applications,[['Created',r=>r.created_at],['Name',r=>r.name],['Email',r=>r.email],['Phone',r=>r.phone],['Date of birth',r=>r.date_of_birth],['Address',r=>r.address],['Amount',r=>money(r.rebate_amount)],['Credit consent',r=>r.credit_consent?'Yes':'No'],['Terms consent',r=>r.terms_consent?'Yes':'No'],['Terms version',r=>r.terms_version],['IP',r=>r.ip],['Job token',r=>r.job_token||'']])+
+   table('Contractor jobs',d.jobs,[['Created',r=>r.created_at],['Contractor',r=>r.contractor_name],['Contractor email',r=>r.contractor_email],['Business',r=>r.business_name],['Client',r=>r.client_name],['Client email',r=>r.client_email],['Client phone',r=>r.client_phone],['Job address',r=>r.job_address],['Amount',r=>money(r.amount)],['Work',r=>r.work_description],['Client link',r=>'https://canadarebatecentre.ca/apply?job='+r.token],['IP',r=>r.ip]])+
+   table('Payment authorizations',d.authorizations,[['Created',r=>r.created_at],['Name',r=>r.name],['Email',r=>r.email],['Amount',r=>money(r.amount)],['Charge authorization',r=>r.charge_authorization?'Yes':'No'],['PAD authorization',r=>r.pad_authorization?'Yes':'No'],['Terms version',r=>r.terms_version],['IP',r=>r.ip],['Application ID',r=>r.application_id||'']]);
+ }catch(e){msg.textContent='Could not load admin data: '+e.message+' Sign in with pasi@kestandyork.com through Cloudflare Access, then refresh.';}
+}
+document.getElementById('refresh').onclick=load;
+document.getElementById('deltest').onclick=async()=>{if(!confirm('Delete all TEST records?'))return;const r=await fetch('/api/admin/test-records',{method:'DELETE'});const d=await r.json();alert(r.ok?'Test records deleted.':(d.error||'Failed'));load();};
+load();
+</script></body></html>
