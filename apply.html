@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apply — RebateBridge</title>
+  <title>Apply — Canada Rebate Centre</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -110,7 +110,7 @@
 </head>
 <body>
   <header>
-    <a href="/" class="logo">RebateBridge</a>
+    <a href="/" class="logo">Canada Rebate Centre</a>
     <div class="progress">Step 1 of 2</div>
   </header>
 
@@ -141,33 +141,33 @@
         <input id="borrowAmount" type="number" placeholder="10000" min="1000" step="100" required oninput="updatePayment()">
 
         <div id="paymentBox" style="background:#f0ebe3; border-radius:12px; padding:16px; margin-bottom:20px; text-align:center; display:none;">
-          <div style="font-size:14px; color:#5a6570;">After 45-day grace period</div>
+          <div style="font-size:14px; color:#5a6570;">After 60-day grace period</div>
           <div id="monthlyPayment" style="font-size:28px; color:#d4af37; margin:4px 0;">$0</div>
           <div style="font-size:14px; color:#5a6570;">per month</div>
           <div style="font-size:14px; color:#5a6570; margin-top:8px;">pay the full balance anytime</div>
         </div>
           <input type="checkbox" required style="width:auto; margin-top:4px;">
-          I authorize RebateBridge to obtain my credit report. After the 45-day grace period this becomes a 2-year loan I can pay off anytime.
+          I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.
         </label>
 
         <label style="display:flex; align-items:flex-start; gap:10px; font-size:15px; margin-bottom:20px;">
           <input type="checkbox" required style="width:auto; margin-top:4px;">
-          I agree to the <a href="#" onclick="document.getElementById('terms').style.display='block'; return false;" style="color:#2d3a50;">terms and conditions</a> of the loan.
+          I agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:#2d3a50;">Terms and Conditions of Financing</a>.</label><label style="display:flex; align-items:flex-start; gap:10px; font-size:15px; margin-bottom:20px;"><input type="checkbox" required style="width:auto; margin-top:4px;"> I authorize pre-authorized debit payments from my bank account and credit card payments, subject to a 3.5% credit card processing fee. of the loan.
         </label>
 
-        <div id="terms" style="display:none; font-size:11px; color:#8a8680; line-height:1.45; margin-bottom:16px; max-height:220px; overflow-y:auto; padding:12px; background:#faf8f5; border-radius:8px;">
-          <strong>Rebate Bridge Loan Terms (Draft)</strong><br><br>
-          1. Grace period: You have 45 days from job completion to repay the full amount from your government rebate with no interest.<br>
-          2. Conversion: If the balance is not paid in full within 45 days, the remaining amount automatically converts to a 24-month installment loan at 24.99% APR.<br>
+        <div id="terms" style="display:block; font-size:11px; color:#8a8680; line-height:1.45; margin-bottom:16px; max-height:220px; overflow-y:auto; padding:12px; background:#faf8f5; border-radius:8px;">
+          <strong>Canada Rebate Centre — Terms and Conditions of Financing (Summary)</strong><br><br>
+          1. Grace period: You have 60 days from job completion to repay the full amount from your government rebate with no interest.<br>
+          2. Conversion: If the balance is not paid in full within 60 days, the remaining amount automatically converts to a 24-month installment loan at 19.99% APR.<br>
           3. Payments: Monthly payments will be collected by pre-authorized debit from the bank account you provide. The first payment is due on the day after the grace period ends.<br>
           4. Prepayment: You may pay any extra amount or the full remaining balance at any time with no penalty or fee.<br>
-          5. Eligibility: Financing is subject to credit approval. A credit score of 650 or higher is required for automatic approval in this demo.<br>
-          6. Rebate responsibility: You must apply for the government rebate yourself. RebateBridge does not apply on your behalf and is not responsible if the rebate is reduced or denied.<br>
+          5. Eligibility: Financing is subject to credit approval. A credit score of 650 or higher is required.<br>
+          6. Rebate responsibility: You must apply for the government rebate yourself. Canada Rebate Centre does not apply on your behalf and is not responsible if the rebate is reduced or denied.<br>
           7. Default: Missed payments may result in late fees, accelerated balance, collection action, and reporting to credit bureaus.<br>
           8. Security: You grant a security interest in the financed equipment under the Personal Property Security Act until the balance is paid in full.<br>
-          9. Changes: RebateBridge may update these terms with notice. Continued use after notice constitutes acceptance.<br>
+          9. Changes: Canada Rebate Centre may update these terms with notice. Continued use after notice constitutes acceptance.<br>
           10. Governing law: These terms are governed by the laws of Ontario, Canada.<br><br>
-          This is draft language for demonstration only and requires full legal review before any real use.
+          Credit card payments are subject to a 3.5% processing fee. A $45 late fee and a $45 returned payment fee may apply. See the full <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions of Financing</a>.
         </div>
 
         <button class="btn" type="submit">Continue</button>
@@ -198,7 +198,7 @@
     const box = document.getElementById('paymentBox');
     const display = document.getElementById('monthlyPayment');
     if (amount >= 1000) {
-      const rate = 0.2499 / 12;
+      const rate = 0.1999 / 12;
       const n = 24;
       const payment = amount * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
       display.textContent = '$' + payment.toFixed(2);
