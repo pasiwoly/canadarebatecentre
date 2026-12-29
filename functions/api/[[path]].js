@@ -89,7 +89,7 @@ export async function onRequest(context) {
     const contractorName = clean(body.contractor_name || body.name, 200), contractorEmail = clean(body.contractor_email || body.email, 200);
     const clientName = clean(body.client_name, 200), jobAddress = clean(body.job_address || body.address, 500), amount = money(body.amount ?? body.rebate_amount);
     const terms = truthy(body.terms_consent ?? body.terms_agreed ?? true);
-    if (!contractorName || !isEmail(contractorEmail) || !clientName || !jobAddress || amount <= 0) return json({ ok: false, error: "Please complete contractor name, a valid contractor email, client name, job address, and amount." }, 400);
+    if (!clientName || !jobAddress || amount <= 0) return json({ ok: false, error: "Please complete client name, job address, and amount." }, 400); if (contractorEmail && !isEmail(contractorEmail)) return json({ ok: false, error: "Please enter a valid contractor email." }, 400);
     const id = uid(), t = token();
     await db.prepare("INSERT INTO contractor_jobs(id,token,created_at,contractor_name,contractor_email,contractor_phone,business_name,client_name,client_email,client_phone,job_address,amount,work_description,terms_consent,terms_version,ip,payload) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
       .bind(id, t, now, contractorName, contractorEmail, clean(body.contractor_phone || body.phone, 50), clean(body.business_name, 200), clientName, clean(body.client_email, 200), clean(body.client_phone, 50), jobAddress, amount, clean(body.work_description, 1000), terms ? 1 : 0, TERMS_VERSION, ip, payload).run();
