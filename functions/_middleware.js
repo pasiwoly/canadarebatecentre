@@ -1,11 +1,18 @@
 // Injects secure form wiring into existing pages without altering their copy,
 // terms, consent placement, or Google Places address autocomplete.
-// Also strips Netlify Forms attributes (site is on Cloudflare Pages; submissions
-// go to /api/* instead) and adds basic security headers.
+// Strips Netlify Forms attributes (Cloudflare Pages; submissions go to /api/*).
+// Gates /admin behind Cloudflare Access identity (owner only). Until Access is
+// activated, /admin returns 401 to everyone rather than being public.
 export async function onRequest(context) {
-  const response = await context.next();
   const url = new URL(context.request.url);
   const path = url.pathname.replace(/\.html$/, "");
+  if (path === "/admin") {
+    const email = (context.request.headers.get("cf-access-authenticated-user-email") || "").toLowerCase();
+    if (email !== "pasi@kestandyork.com") {
+      return new Response("<!doctype html><title>Admin — Canada Rebate Centre</title><main style='font-family:system-ui;padding:40px'><h1>Admin sign-in required</h1><p>This page is protected. Sign in with pasi@kestandyork.com through Cloudflare Access (email one-time PIN) to view applications.</p></main>", { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    }
+  }
+  const response = await context.next();
   const type = response.headers.get("content-type") || "";
   if (!type.includes("text/html")) return response;
   const wire = ["/", "/index", "/apply", "/approved", "/contractor"].includes(path);
