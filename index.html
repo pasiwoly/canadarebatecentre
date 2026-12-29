@@ -219,22 +219,28 @@
   }
 }
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd154BAR1LmdLuBh7rR7XjuMk6_srOfWk&libraries=places&v=weekly" async defer></script>
 <script>
-function initAutocomplete() {
+// Simple address helper while full Google setup completes
+document.addEventListener('DOMContentLoaded', function() {
   const input = document.getElementById('jobAddress');
-  if (input && window.google && google.maps.places) {
-    try {
-      const autocomplete = new google.maps.places.Autocomplete(input, {
-        types: ['address'],
-        componentRestrictions: { country: 'ca' }
-      });
-    } catch(e) {
-      console.log('Autocomplete not available yet');
-    }
+  if (input) {
+    input.setAttribute('autocomplete', 'off');
+    input.placeholder = 'Start typing a Canadian address...';
+  }
+});
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd154BAR1LmdLuBh7rR7XjuMk6_srOfWk&libraries=places&callback=initMap" async defer></script>
+<script>
+function initMap() {
+  const input = document.getElementById('jobAddress');
+  if (input && google.maps && google.maps.places) {
+    const options = {
+      types: ['address'],
+      componentRestrictions: { country: 'ca' }
+    };
+    new google.maps.places.Autocomplete(input, options);
   }
 }
-window.addEventListener('load', initAutocomplete);
 </script>
 </head>
 <body>
