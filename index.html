@@ -321,10 +321,10 @@ function initMap() {
         </div>
         <label>Amount borrowing</label>
         <input id="clientAmount" type="text" readonly>
-        <p style="font-size:14px; line-height:1.5; text-align:left;"><strong>Terms summary:</strong> 60-day grace period; if not repaid in full, the balance converts to a 24-month loan at 19.99% APR. Credit card payments are subject to a 3.5% processing fee. A $45 late fee and a $45 returned payment fee may apply. Read the full <a href="terms.html" target="_blank" rel="noopener" style="text-decoration:underline;">Terms and Conditions of Financing</a>.</p><div id="clientPayment" style="background:#f0ebe3; border-radius:12px; padding:12px; text-align:center; margin:12px 0; font-size:15px;"></div>
+        <div id="clientPayment"></div><p style="font-size:14px; line-height:1.5; text-align:left;"><strong>Terms summary:</strong> 60-day grace period; if not repaid in full, the balance converts to a 24-month loan at 19.99% APR. Credit card payments are subject to a 3.5% processing fee. A $45 late fee and a $45 returned payment fee may apply. Read the full <a href="terms.html" onclick="var s=this.closest('form,section');var d=s?s.querySelector('.fullTerms'):document.querySelector('.fullTerms');if(d){d.style.display='block';d.scrollIntoView({behavior:'smooth'});}return false;" style="text-decoration:underline;">Terms and Conditions of Financing</a>.</p><div id="clientPayment" style="background:#f0ebe3; border-radius:12px; padding:12px; text-align:center; margin:12px 0; font-size:15px;"></div>
         <label style="display:flex; gap:8px; font-size:14px; align-items:flex-start;">
           <input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"> 
-          I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:#2d3a50; text-decoration:underline;">Terms and Conditions of Financing</a>.</span></label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I authorize pre-authorized debit payments from my bank account and credit card payments, subject to a 3.5% credit card processing fee.</span>
+          <span>I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</span></label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I agree to the <a href="terms.html" onclick="var s=this.closest('form,section');var d=s?s.querySelector('.fullTerms'):document.querySelector('.fullTerms');if(d){d.style.display='block';d.scrollIntoView({behavior:'smooth'});}return false;" style="color:#2d3a50; text-decoration:underline;">Terms and Conditions of Financing</a>.</span></label><div class="fullTerms" style="display:none; margin:16px 0; text-align:left;"><iframe src="terms.html" title="Terms and Conditions of Financing" style="width:100%; height:600px; border:1px solid #ccc; background:#fff;"></iframe></div><label style="display:none;">
         </label>
         <div id="clientTerms" style="display:block; font-size:11px; color:#8a8680; line-height:1.45; margin:8px 0 12px; max-height:180px; overflow-y:auto; padding:12px; background:#faf8f5; border-radius:8px;">
           <strong>Canada Rebate Centre — Terms and Conditions of Financing (Summary)</strong><br><br>
@@ -372,10 +372,10 @@ function initMap() {
           </div>
 
           <label style="display:flex; gap:8px; font-size:14px; margin:12px 0;">
-            <input type="checkbox" required> I authorize charging this method after the 60-day grace period.
+            <input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"> I authorize charging this method after the 60-day grace period.
           </label>
           <label style="display:flex; gap:8px; font-size:14px; margin-bottom:16px;">
-            <input type="checkbox" required> I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener" style="text-decoration:underline;">Terms and Conditions of Financing</a>.</span></label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I authorize pre-authorized debit payments from my bank account and credit card payments, subject to a 3.5% credit card processing fee.</span> of the loan.
+            <input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"> <span>I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</span></label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I agree to the <a href="terms.html" onclick="var s=this.closest('form,section');var d=s?s.querySelector('.fullTerms'):document.querySelector('.fullTerms');if(d){d.style.display='block';d.scrollIntoView({behavior:'smooth'});}return false;" style="text-decoration:underline;">Terms and Conditions of Financing</a>.</span></label><div class="fullTerms" style="display:none; margin:16px 0; text-align:left;"><iframe src="terms.html" title="Terms and Conditions of Financing" style="width:100%; height:600px; border:1px solid #ccc; background:#fff;"></iframe></div><label style="display:none;"> of the loan.
           </label>
 
           <button type="button" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; font-family:inherit; font-size:16px; cursor:pointer;">Authorize payment method</button>
@@ -455,8 +455,8 @@ function initMap() {
         <label>Amount you want to borrow</label>
         <input type="text" placeholder="$10,000" required>
         <label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; margin-top:8px;">
-          <input type="checkbox" required style="margin-top:3px;"> 
-          I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener" style="text-decoration:underline;">Terms and Conditions of Financing</a>.</span></label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I authorize pre-authorized debit payments from my bank account and credit card payments, subject to a 3.5% credit card processing fee.</span>
+          <input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"> 
+          <span>I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</span></label><label style="display:flex; gap:8px; font-size:14px; align-items:flex-start; text-align:left;"><input type="checkbox" required style="width:auto; flex:none; margin-top:3px;"><span>I agree to the <a href="terms.html" onclick="var s=this.closest('form,section');var d=s?s.querySelector('.fullTerms'):document.querySelector('.fullTerms');if(d){d.style.display='block';d.scrollIntoView({behavior:'smooth'});}return false;" style="text-decoration:underline;">Terms and Conditions of Financing</a>.</span></label><div class="fullTerms" style="display:none; margin:16px 0; text-align:left;"><iframe src="terms.html" title="Terms and Conditions of Financing" style="width:100%; height:600px; border:1px solid #ccc; background:#fff;"></iframe></div><label style="display:none;">
         </label>
         <button type="button" onclick="showApproved()" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; margin-top:16px; font-family:inherit; font-size:16px; cursor:pointer;">Continue</button>
       </form>
@@ -465,7 +465,7 @@ function initMap() {
 
   <footer>
     <div class="container">
-      Canada Rebate Centre — Draft materials only. Legal review required before use with contractors or homeowners.
+      Canada Rebate Centre —  Legal review required before use with contractors or homeowners.
     </div>
   <p><a href="terms.html">Terms and Conditions</a></p></footer>
 <script>
