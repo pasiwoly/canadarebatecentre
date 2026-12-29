@@ -74,7 +74,7 @@
     btn.disabled = true; const old = btn.textContent; btn.textContent = "Creating link...";
     try {
       const out = await post("/api/contractor", data);
-      const box = show(btn, "<strong>Client link ready.</strong> Send this link to your client:<br><a href=\"" + out.link + "\">" + out.link + "</a><br><button type=\"button\" id=\"crc-copy\" style=\"margin-top:10px;padding:10px 16px;border:0;border-radius:8px;background:#14532d;color:#fff;cursor:pointer\">Copy link</button>", true);
+      const box = show(btn, "<strong>Client link ready.</strong> Owner notified: " + String(out.notified) + "<br>Send this link to your client:<br><a href=\"" + out.link + "\">" + out.link + "</a><br><button type=\"button\" id=\"crc-copy\" style=\"margin-top:10px;padding:10px 16px;border:0;border-radius:8px;background:#14532d;color:#fff;cursor:pointer\">Copy link</button>", true);
       const copy = $("#crc-copy", box);
       if (copy) copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(out.link); copy.textContent = "Copied!"; } catch (e) { copy.textContent = out.link; } });
     } catch (e) { show(btn, "We could not create the client link: " + e.message, false); }
