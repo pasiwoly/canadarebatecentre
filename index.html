@@ -448,7 +448,7 @@ function initMap() {
   function showClientForm() {
     const amount = document.querySelector('input[name="amount"]').value.replace(/[^0-9.]/g, '') || '10000';
     document.getElementById('clientAmount').value = '$' + Number(amount).toLocaleString();
-    const rate = 0.19 / 12;
+    const rate = 0.1999 / 12;
     const n = 24;
     const payment = amount * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
     document.getElementById('clientPayment').innerHTML = 'After 45-day grace period<br><strong style="color:#d4af37; font-size:22px;">$' + payment.toFixed(2) + '</strong><br>per month<br>pay the full balance anytime';
