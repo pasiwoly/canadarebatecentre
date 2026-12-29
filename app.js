@@ -13,7 +13,7 @@
   }
   function findField(ids, patterns, types) {
     const root = findField.root || document; const direct = byIds(ids); if (direct && val(direct) && (root === document || root.contains(direct))) return direct;
-    const matches = $$("input,textarea,select", root === document ? null : root).filter(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))); const filled = matches.find(el => val(el)); if (filled) return filled; if (root !== document) { const all = $$("input,textarea,select").filter(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))); const f2 = all.find(el => val(el)); if (f2) return f2; } return matches[0] || null;
+    const matches = $$("input,textarea,select", root === document ? null : root).filter(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))); for (const p of patterns) { const f = matches.find(el => val(el) && p.test(labelText(el))); if (f) return f; } if (root !== document) { const all = $$("input,textarea,select").filter(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))); const f2 = all.find(el => val(el)); if (f2) return f2; } return matches[0] || null;
   }
   function statusBox(anchor) {
     let box = $("#crc-status");
@@ -114,7 +114,7 @@
       if (!out.ok) return;
       const j = out.job;
       const set = (ids, pats, v) => { const el = findField(ids, pats); if (el && v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } };
-      set(["name", "fullName", "clientName"], [/full name/], j.client_name);
+      set(["name", "fullName", "clientName"], [/full.*name/, /legal name/, /name/], j.client_name);
       set(["email"], [/email/], j.client_email);
       set(["phone"], [/phone/], j.client_phone);
       set(["addr", "address", "homeAddress"], [/home address/, /address/], j.job_address);
