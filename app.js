@@ -12,8 +12,8 @@
     return (t + " " + (el.placeholder || "") + " " + (el.name || "") + " " + (el.id || "")).toLowerCase();
   }
   function findField(ids, patterns, types) {
-    const direct = byIds(ids); if (direct) return direct;
-    return $$("input,textarea,select").find(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))) || null;
+    const root = findField.root || document; const direct = byIds(ids); if (direct && (root === document || root.contains(direct))) return direct;
+    return $$("input,textarea,select", root === document ? null : root).find(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))) || null;
   }
   function statusBox(anchor) {
     let box = $("#crc-status");
@@ -34,15 +34,15 @@
     $$("h2,h3,h4,p,legend").forEach(el => { if (/^(credit card|bank account( \(pad\))?)$/i.test(el.textContent.trim())) el.remove(); });
   }
   function fixBranding() { $$("footer,footer *").forEach(el => { if (el.children.length === 0 && /RebateBridge/.test(el.textContent)) el.textContent = el.textContent.replace(/RebateBridge/g, "Canada Rebate Centre"); }); }
-  function checkboxes() { return $$('input[type="checkbox"]'); }
+  function checkboxes() { const root = findField.root || document; return $$('input[type="checkbox"]', root === document ? null : root); }
   function boxBy(pattern, fallbackIndex) { return checkboxes().find(el => pattern.test(labelText(el))) || checkboxes()[fallbackIndex] || null; }
-  async function submitApply(btn) {
+  async function submitApply(btn) { findField.root = btn.closest("form,section") || document;
     const nameEl = findField(["name", "fullName", "full_name", "clientName", "hName"], [/full name/, /^name/]);
     const emailEl = findField(["email", "hEmail"], [/email/], ["email", "text"]);
     const phoneEl = findField(["phone", "hPhone"], [/phone/]);
     const dobEl = findField(["dob", "dateOfBirth", "date_of_birth"], [/date of birth/, /dob/]);
     const addrEl = findField(["addr", "address", "homeAddress", "home_address"], [/home address/, /address/]);
-    const amtEl = findField(["amount", "rebateAmount", "rebate_amount", "amt"], [/rebate amount/, /amount/], ["number", "text", ""]);
+    const amtEl = findField(["amount", "rebateAmount", "rebate_amount", "amt"], [/borrowing/, /rebate amount/, /amount/], ["number", "text", ""]);
     const credit = boxBy(/credit/, 0), terms = boxBy(/terms|agree/, 1);
     const data = { name: val(nameEl), email: val(emailEl), phone: val(phoneEl), date_of_birth: val(dobEl), address: val(addrEl), rebate_amount: val(amtEl), credit_consent: !!(credit && credit.checked), terms_consent: !!(terms && terms.checked), job_token: new URLSearchParams(location.search).get("job") || "" };
     if (!data.name || !data.email || !data.phone || !data.address || !data.rebate_amount) return show(btn, "Please complete all required fields before continuing.", false);
@@ -55,22 +55,22 @@
     } catch (e) { btn.disabled = false; btn.textContent = old; show(btn, "We could not submit your application: " + e.message + " Please check your details and try again.", false); }
   }
   async function submitContractor(btn) {
-    const scope = btn.closest("section,form,div") || document;
+    findField.root = btn.closest("form,section") || document;
     const get = (ids, pats) => val(findField(ids, pats));
     const data = {
       contractor_name: get(["cName", "contractorName", "contractor_name"], [/contractor.*name/, /your name/]),
       business_name: get(["cBiz", "businessName", "business_name", "company"], [/business/, /company/]),
       contractor_email: get(["cEmail", "contractorEmail", "contractor_email"], [/contractor.*email/, /your email/]),
       contractor_phone: get(["cPhone", "contractorPhone"], [/contractor.*phone/]),
-      client_name: get(["clName", "clientName", "client_name"], [/client.*name/, /homeowner.*name/]),
+      client_name: get(["clName", "clientName", "client_name"], [/client.*name/, /homeowner.*name/, /client/]),
       client_email: get(["clEmail", "clientEmail"], [/client.*email/]),
       client_phone: get(["clPhone", "clientPhone"], [/client.*phone/]),
       job_address: get(["jobAddr", "jobAddress", "job_address"], [/job address/, /property address/]),
-      amount: get(["jobAmt", "jobAmount", "amount"], [/rebate amount/, /amount/]),
+      amount: get(["jobAmt", "jobAmount", "amount"], [/borrowing/, /rebate amount/, /amount/]),
       work_description: get(["jobDesc", "workDescription", "description"], [/work/, /description/]),
       terms_consent: true
     };
-    if (!data.contractor_name || !data.contractor_email || !data.client_name || !data.job_address || !data.amount) return show(btn, "Please complete contractor name and email, client name, job address, and amount.", false);
+    if (!data.contractor_name) data.contractor_name = data.business_name; if (!data.client_name || !data.job_address || !data.amount) return show(btn, "Please complete client name, job address, and amount.", false);
     btn.disabled = true; const old = btn.textContent; btn.textContent = "Creating link...";
     try {
       const out = await post("/api/contractor", data);
@@ -118,7 +118,7 @@
       set(["email"], [/email/], j.client_email);
       set(["phone"], [/phone/], j.client_phone);
       set(["addr", "address", "homeAddress"], [/home address/, /address/], j.job_address);
-      set(["amount", "rebateAmount", "amt"], [/rebate amount/, /amount/], j.amount);
+      set(["amount", "rebateAmount", "amt"], [/borrowing/, /rebate amount/, /amount/], j.amount);
     } catch (e) {}
   }
   function init() {
