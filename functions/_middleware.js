@@ -18,7 +18,7 @@ export async function onRequest(context) {
   const wire = ["/", "/index", "/apply", "/approved", "/contractor"].includes(path);
   let out = new HTMLRewriter()
     .on("form", { element(el) { el.removeAttribute("data-netlify"); el.removeAttribute("netlify"); el.removeAttribute("data-netlify-honeypot"); } })
-    .on("body", { element(el) { if (wire) el.append('<script src="/app.js?v=20261229b" defer></script>', { html: true }); } })
+    .on("body", { element(el) { if (wire) el.append('<script src="/app.js?v=20261229c" defer></script>', { html: true }); } })
     .transform(response);
   const headers = new Headers(out.headers);
   headers.set("x-content-type-options", "nosniff");
