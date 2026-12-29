@@ -211,14 +211,6 @@
       .hero h1 { font-size: 52px; }
     }
   </style>
-</script> window.google) {
-    new google.maps.places.Autocomplete(input, {
-      types: ["address"],
-      componentRestrictions: { country: "ca" }
-    });
-  }
-}
-</script>
 <script>
 // Simple address helper while full Google setup completes
 document.addEventListener('DOMContentLoaded', function() {
@@ -229,19 +221,18 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd154BAR1LmdLuBh7rR7XjuMk6_srOfWk&libraries=places&callback=initMap" async defer></script>
 <script>
 function initMap() {
-  const input = document.getElementById('jobAddress');
-  if (input && google.maps && google.maps.places) {
-    const options = {
-      types: ['address'],
-      componentRestrictions: { country: 'ca' }
-    };
-    new google.maps.places.Autocomplete(input, options);
-  }
+  if (!(window.google && google.maps && google.maps.places)) return;
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMap); return; }
+  document.querySelectorAll('#jobAddress, input[placeholder="Home address"], input[placeholder="Start typing your address..."]').forEach(function (input) {
+    if (input.dataset.placesAutocomplete) return;
+    input.dataset.placesAutocomplete = '1';
+    new google.maps.places.Autocomplete(input, { types: ['address'], componentRestrictions: { country: 'ca' } });
+  });
 }
 </script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCDa0athVO46TQvt3_Ucf6AP4L7WLlpwjI&libraries=places&callback=initMap" async defer></script>
 </head>
 <body>
   <section class="hero">
@@ -478,11 +469,7 @@ function initMap() {
     </div>
   </footer>
 <script>
-});
-  }
-}
-</script>
-  function showClientForm() {
+function showClientForm() {
     const amount = document.querySelector('input[name="amount"]').value.replace(/[^0-9.]/g, '') || '10000';
     document.getElementById('clientAmount').value = '$' + Number(amount).toLocaleString();
     const rate = 0.1999 / 12;
@@ -563,9 +550,6 @@ function initMap() {
     document.getElementById('visaFields').style.display = method === 'visa' ? 'block' : 'none';
     document.getElementById('bankFields').style.display = method === 'bank' ? 'block' : 'none';
   }
-});
-  }
-}
 </script>
 </body>
 </html>
