@@ -14,11 +14,11 @@ export async function onRequest(context) {
   }
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
-  if (!type.includes("text/html")) return response;
+  if (path === "/app.js") { const h = new Headers(response.headers); h.set("cache-control", "no-cache"); return new Response(response.body, { status: response.status, headers: h }); } if (!type.includes("text/html")) return response;
   const wire = ["/", "/index", "/apply", "/approved", "/contractor"].includes(path);
   let out = new HTMLRewriter()
     .on("form", { element(el) { el.removeAttribute("data-netlify"); el.removeAttribute("netlify"); el.removeAttribute("data-netlify-honeypot"); } })
-    .on("body", { element(el) { if (wire) el.append('<script src="/app.js?v=20261229c" defer></script>', { html: true }); } })
+    .on("body", { element(el) { if (wire) el.append('<script src="/app.js?v=20261229d" defer></script>', { html: true }); } })
     .transform(response);
   const headers = new Headers(out.headers);
   headers.set("x-content-type-options", "nosniff");
