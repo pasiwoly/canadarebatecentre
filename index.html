@@ -211,6 +211,7 @@
       .hero h1 { font-size: 52px; }
     }
   </style>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd154BAR1LmdLuBh7rR7XjuMk6_sr0FWk&libraries=places&callback=initAutocomplete" async defer></script>
 </head>
 <body>
   <section class="hero">
@@ -410,6 +411,16 @@
     </div>
   </footer>
 <script>
+function initAutocomplete() {
+  const input = document.getElementById('jobAddress');
+  if (input) {
+    const autocomplete = new google.maps.places.Autocomplete(input, {
+      types: ['address'],
+      componentRestrictions: { country: 'ca' }
+    });
+  }
+}
+</script>
   function showClientForm() {
     const amount = document.querySelector('input[name="amount"]').value.replace(/[^0-9.]/g, '') || '10000';
     document.getElementById('clientAmount').value = '$' + Number(amount).toLocaleString();
