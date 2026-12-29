@@ -9,7 +9,7 @@
     if (el.id) { const l = document.querySelector('label[for="' + el.id + '"]'); if (l) t += l.textContent; }
     const wrap = el.closest("label"); if (wrap) t += " " + wrap.textContent;
     const field = el.closest(".field,div"); if (field) { const l = field.querySelector("label"); if (l) t += " " + l.textContent; }
-    return (t + " " + (el.placeholder || "") + " " + (el.name || "") + " " + (el.id || "")).toLowerCase();
+    const prev = el.previousElementSibling; if (prev) t += " " + prev.textContent; const parentPrev = el.parentElement && el.parentElement.previousElementSibling; if (parentPrev) t += " " + parentPrev.textContent; return (t + " " + (el.placeholder || "") + " " + (el.name || "") + " " + (el.id || "")).toLowerCase().replace(/[-_]+/g, " ");
   }
   function findField(ids, patterns, types) {
     const root = findField.root || document; const direct = byIds(ids); if (direct && val(direct) && (root === document || root.contains(direct))) return direct;
