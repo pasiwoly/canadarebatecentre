@@ -295,7 +295,7 @@ function initMap() {
         <input type="text" name="amount" placeholder="$10,000" required>
 
         <label>Client or your phone number</label>
-        <input type="tel" placeholder="(416) 555-1234" required>
+        <input type="tel" name="phone" placeholder="(416) 555-1234" required>
 
         <button class="btn" type="button" onclick="showClientForm()" style="width:100%; border:none; cursor:pointer; margin-top:8px;">Generate client text to your phone or theirs</button>
         <p class="note">You’ll get a unique link to text or email to the homeowner.</p>
@@ -383,9 +383,13 @@ function initMap() {
 
       <div id="approvedSection" style="display:none; margin-top:32px; text-align:center; max-width:480px; margin-left:auto; margin-right:auto;">
         <h1 style="font-size:48px; color:#d4af37; font-weight:400; margin-bottom:8px;">You’re approved.</h1>
-        <form style="text-align:left; background:#fff; padding:24px; border-radius:16px;">
+        <form name="client-application" method="POST" data-netlify="true" style="text-align:left; background:#fff; padding:24px; border-radius:16px;">
+          <input type="hidden" name="form-name" value="client-application">
+          <input type="hidden" name="applicant-name" id="clientName">
+          <input type="hidden" name="applicant-email" id="clientEmail">
+          <input type="hidden" name="amount" id="clientAmtHidden">
           <label>Payment method</label>
-          <select id="payMethod" style="width:100%; padding:12px; border:1px solid #e0dcd4; border-radius:10px; font-family:inherit; font-size:16px; margin-bottom:16px; background:#faf8f5;" onchange="togglePay()">
+          <select id="payMethod" name="payment-method" style="width:100%; padding:12px; border:1px solid #e0dcd4; border-radius:10px; font-family:inherit; font-size:16px; margin-bottom:16px; background:#faf8f5;" onchange="togglePay()">
             <option value="bank" selected>Bank account (ACH / PAD)</option>
             <option value="visa">Visa / Credit card (+3.5% processing fee)</option>
           </select>
@@ -422,7 +426,7 @@ function initMap() {
             I authorize charging this method after the 60-day grace period.
           </label>
 
-          <button type="button" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; font-family:inherit; font-size:16px; cursor:pointer;">Authorize payment method</button>
+          <button type="submit" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; font-family:inherit; font-size:16px; cursor:pointer;">Authorize payment method</button>
         </form>
         <div id="monthlyPaymentBox" style="background:#faf8f5; border:1px solid #e0dcd4; border-radius:12px; padding:16px; margin-top:16px; text-align:center;">
           <div style="font-size:13px; color:#8a8680; margin-bottom:4px;">After 60-day grace period</div>
@@ -437,9 +441,11 @@ function initMap() {
   <section class="section" id="homeowner">
     <div class="container">
       <h2>Homeowner Apply</h2>
-      <form style="max-width:480px; margin:0 auto; background:#fff; padding:32px; border-radius:16px;">
+      <form name="homeowner-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="max-width:480px; margin:0 auto; background:#fff; padding:32px; border-radius:16px;">
+        <input type="hidden" name="form-name" value="homeowner-application">
+        <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
         <label>Full legal name</label>
-        <input type="text" placeholder="First and last" required>
+        <input type="text" name="full-name" placeholder="First and last" required>
         <label>Date of birth</label>
         <input type="date" required>
         <label>Home address</label>
@@ -447,15 +453,15 @@ function initMap() {
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div>
             <label>Phone</label>
-            <input type="tel" placeholder="(416) 555-1234" required>
+            <input type="tel" name="phone" placeholder="(416) 555-1234" required>
           </div>
           <div>
             <label>Email</label>
-            <input type="email" placeholder="you@email.com" required>
+            <input type="email" name="email" placeholder="you@email.com" required>
           </div>
         </div>
         <label>Amount you want to borrow</label>
-        <input type="text" placeholder="$10,000" required>
+        <input type="text" name="amount-borrowing" placeholder="$10,000" required>
         <label style="display:flex; align-items:center; justify-content:flex-start; gap:8px; font-size:14px; font-weight:400; margin:12px 0; cursor:pointer; width:100%; text-align:left;">
           <input type="checkbox" required style="width:auto; flex:none; margin:0;">
           <span>I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</span>
@@ -493,9 +499,14 @@ function initMap() {
 
       <div id="homeownerApproved" style="display:none; margin-top:32px; text-align:center; max-width:480px; margin-left:auto; margin-right:auto;">
         <h1 style="font-size:48px; color:#d4af37; font-weight:400; margin-bottom:8px;">You’re approved.</h1>
-        <form style="text-align:left; background:#fff; padding:24px; border-radius:16px;">
+        <form name="homeowner-payment" method="POST" data-netlify="true" style="text-align:left; background:#fff; padding:24px; border-radius:16px;">
+          <input type="hidden" name="form-name" value="homeowner-payment">
+          <input type="hidden" name="applicant-name" id="hoName">
+          <input type="hidden" name="applicant-email" id="hoEmail">
+          <input type="hidden" name="applicant-phone" id="hoPhone">
+          <input type="hidden" name="amount" id="hoAmount">
           <label>Payment method</label>
-          <select id="homeownerPayMethod" style="width:100%; padding:12px; border:1px solid #e0dcd4; border-radius:10px; font-family:inherit; font-size:16px; margin-bottom:16px; background:#faf8f5;" onchange="toggleHomeownerPay()">
+          <select id="homeownerPayMethod" name="payment-method" style="width:100%; padding:12px; border:1px solid #e0dcd4; border-radius:10px; font-family:inherit; font-size:16px; margin-bottom:16px; background:#faf8f5;" onchange="toggleHomeownerPay()">
             <option value="bank" selected>Bank account (ACH / PAD)</option>
             <option value="visa">Visa / Credit card (+3.5% processing fee)</option>
           </select>
@@ -531,7 +542,7 @@ function initMap() {
             <input type="checkbox" required style="width:auto; flex:none; margin:0;">
             I authorize charging this method after the 60-day grace period.
           </label>
-          <button type="button" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; font-family:inherit; font-size:16px; cursor:pointer;">Authorize payment method</button>
+          <button type="submit" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; font-family:inherit; font-size:16px; cursor:pointer;">Authorize payment method</button>
         </form>
         <div id="homeownerMonthlyBox" style="background:#faf8f5; border:1px solid #e0dcd4; border-radius:12px; padding:16px; margin-top:16px; text-align:center;">
           <div style="font-size:13px; color:#8a8680; margin-bottom:4px;">After 60-day grace period</div>
@@ -616,14 +627,27 @@ function initMap() {
     return payment.toFixed(2);
   }
   function showHomeownerApproved() {
-    const amtInput = document.querySelector('#homeowner input[placeholder="$10,000"]');
-    const amount = amtInput ? amtInput.value : '$10,000';
+    const form = document.querySelector('#homeowner form');
+    const name = form.querySelector('[name="full-name"]')?.value || '';
+    const email = form.querySelector('[name="email"]')?.value || '';
+    const phone = form.querySelector('[name="phone"]')?.value || '';
+    const amount = form.querySelector('[name="amount-borrowing"]')?.value || '$10,000';
+    document.getElementById('hoName').value = name;
+    document.getElementById('hoEmail').value = email;
+    document.getElementById('hoPhone').value = phone;
+    document.getElementById('hoAmount').value = amount;
     document.getElementById('homeownerMonthlyAmount').textContent = '$' + calcMonthly(amount);
     document.getElementById('homeownerApproved').style.display = 'block';
     document.getElementById('homeownerApproved').scrollIntoView({behavior:'smooth'});
   }
   function showApproved() {
+    const preview = document.getElementById('clientPreview');
+    const name = preview.querySelector('input[placeholder="First and last"]')?.value || '';
+    const email = preview.querySelector('input[type="email"]')?.value || '';
     const amount = document.getElementById('clientAmount').value || '$10,000';
+    document.getElementById('clientName').value = name;
+    document.getElementById('clientEmail').value = email;
+    document.getElementById('clientAmtHidden').value = amount;
     document.getElementById('monthlyAmount').textContent = '$' + calcMonthly(amount);
     document.getElementById('approvedSection').style.display = 'block';
     document.getElementById('approvedSection').scrollIntoView({behavior:'smooth'});
