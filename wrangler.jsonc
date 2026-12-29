@@ -9,9 +9,10 @@
       "database_id": "33dff921-28b3-4e7a-b53f-5ac6b61d5d1e"
     }
   ],
-  "send_email": [
+  "services": [
     {
-      "name": "EMAIL"
+      "binding": "NOTIFY",
+      "service": "canadarebatecentre-notify"
     }
   ]
 }
