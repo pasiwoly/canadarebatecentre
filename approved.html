@@ -69,7 +69,7 @@
   <main>
     <div class="card">
       <h1>You’re approved.</h1>
-      <p class="sub">The rebate bridge is ready.</p>
+      <p class="sub">Your financing is ready.</p>
 
       <form action="#" method="post" onsubmit="event.preventDefault(); alert('Payment method saved — demo only.');" style="margin-top:40px; text-align:left; max-width:360px; margin-left:auto; margin-right:auto;">
         <label style="display:block; font-size:14px; margin-bottom:6px;">Payment method</label>
@@ -79,7 +79,7 @@
         </select>
 
         <div id="visaFields">
-          <div style="font-size:13px; color:#8a8680; margin-bottom:10px;">A 3% processing fee applies to credit card payments.</div>
+          <div style="font-size:13px; color:#8a8680; margin-bottom:10px;">A 3.5% processing fee applies to credit card payments.</div>
           <label style="display:block; font-size:14px; margin-bottom:6px;">Card number</label>
           <input type="text" placeholder="4242 4242 4242 4242" style="width:100%; padding:12px; border:1px solid #e0dcd4; border-radius:10px; font-family:inherit; font-size:16px; margin-bottom:12px; background:#faf8f5;">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
@@ -101,12 +101,12 @@
 
         <label style="display:flex; align-items:flex-start; gap:10px; font-size:14px; margin-bottom:12px;">
           <input type="checkbox" required style="width:auto; flex:none; margin-top:3px;">
-          I authorize Canada Rebate Centre to charge this card or debit this account for any amount due after the 60-day grace period.
+          <span>I authorize charging this method after the 60-day grace period.</span>
         </label>
 
         <label style="display:flex; align-items:flex-start; gap:10px; font-size:14px; margin-bottom:20px;">
           <input type="checkbox" required style="width:auto; flex:none; margin-top:3px;">
-          I agree to the <a href="#" onclick="document.getElementById('loanTerms').style.display='block'; return false;" style="color:#2d3a50;">terms and conditions</a> of the loan.
+          <span>I authorize Canada Rebate Centre to debit my bank account by pre-authorized debit for amounts due under the loan. Credit card payments are subject to a 3.5% processing fee.</span>
         </label>
 
         <div id="loanTerms" style="display:none; font-size:11px; color:#8a8680; line-height:1.45; margin-bottom:16px; max-height:180px; overflow-y:auto; padding:12px; background:#faf8f5; border-radius:8px;">
