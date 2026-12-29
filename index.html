@@ -461,7 +461,7 @@ function initMap() {
           </div>
         </div>
         <label>Amount you want to borrow</label>
-        <input type="text" name="amount-borrowing" placeholder="$10,000" required>
+        <input type="text" name="amount-borrowing" placeholder="$10,000" required oninput="checkHomeownerBoxes()">
         <label style="display:flex; align-items:center; justify-content:flex-start; gap:8px; font-size:14px; font-weight:400; margin:12px 0; cursor:pointer; width:100%; text-align:left;">
           <input type="checkbox" id="homeownerAuth" required style="width:auto; flex:none; margin:0;" onchange="checkHomeownerBoxes()">
           <span>I authorize Canada Rebate Centre to obtain my credit report and verify my identity and income.</span>
@@ -609,8 +609,10 @@ function initMap() {
     const auth = document.getElementById('clientAuth');
     const terms = document.getElementById('clientTerms');
     const btn = document.getElementById('clientContinue');
+    const amt = document.getElementById('clientAmount');
+    const amtVal = amt ? parseFloat(amt.value.replace(/[^0-9.]/g, '')) : 0;
     if (auth && terms && btn) {
-      const ok = auth.checked && terms.checked;
+      const ok = auth.checked && terms.checked && amtVal > 0;
       btn.disabled = !ok;
       btn.style.background = ok ? '#2d3a50' : '#8a8680';
       btn.style.cursor = ok ? 'pointer' : 'not-allowed';
@@ -621,8 +623,10 @@ function initMap() {
     const auth = document.getElementById('homeownerAuth');
     const terms = document.getElementById('homeownerTerms');
     const btn = document.getElementById('homeownerContinue');
+    const amt = document.querySelector('#homeowner [name="amount-borrowing"]');
+    const amtVal = amt ? parseFloat(amt.value.replace(/[^0-9.]/g, '')) : 0;
     if (auth && terms && btn) {
-      const ok = auth.checked && terms.checked;
+      const ok = auth.checked && terms.checked && amtVal > 0;
       btn.disabled = !ok;
       btn.style.background = ok ? '#2d3a50' : '#8a8680';
       btn.style.cursor = ok ? 'pointer' : 'not-allowed';
@@ -640,6 +644,7 @@ function initMap() {
     }
     const amount = amountInput ? amountInput.value || '$10,000' : '$10,000';
     document.getElementById('clientAmount').value = amount;
+    if (typeof checkClientBoxes === 'function') checkClientBoxes();
     document.getElementById('clientPreview').style.display = 'block';
     document.getElementById('clientPreview').scrollIntoView({behavior:'smooth'});
   }
