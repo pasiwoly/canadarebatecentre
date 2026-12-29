@@ -638,6 +638,7 @@ function initMap() {
     document.getElementById('hoAmount').value = amount;
     document.getElementById('homeownerMonthlyAmount').textContent = '$' + calcMonthly(amount);
     document.getElementById('homeownerApproved').style.display = 'block';
+    runConfetti();
     document.getElementById('homeownerApproved').scrollIntoView({behavior:'smooth'});
   }
   function showApproved() {
@@ -650,6 +651,7 @@ function initMap() {
     document.getElementById('clientAmtHidden').value = amount;
     document.getElementById('monthlyAmount').textContent = '$' + calcMonthly(amount);
     document.getElementById('approvedSection').style.display = 'block';
+    runConfetti();
     document.getElementById('approvedSection').scrollIntoView({behavior:'smooth'});
   }
   function toggleHomeownerPay() {
@@ -663,5 +665,58 @@ function initMap() {
     document.getElementById('bankFields').style.display = m === 'bank' ? 'block' : 'none';
   }
   </script>
+
+<canvas id="confetti" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+<script>
+function runConfetti() {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#d4af37','#2d3a50','#f7f4ef','#c9a227','#8a8680'];
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 150 + 50,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10 - 5,
+      tiltAngle: 0,
+      tiltAngleInc: Math.random() * 0.07 + 0.05
+    });
+  }
+  let start = Date.now();
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r/2, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r/2);
+      ctx.stroke();
+    });
+    update();
+    if (Date.now() - start < 6000) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  function update() {
+    pieces.forEach(p => {
+      p.tiltAngle += p.tiltAngleInc;
+      p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+      p.x += Math.sin(p.tiltAngle);
+      p.tilt = Math.sin(p.tiltAngle) * 15;
+      if (p.y > canvas.height) {
+        p.x = Math.random() * canvas.width;
+        p.y = -20;
+      }
+    });
+  }
+  draw();
+}
+</script>
+
 </body>
 </html>
