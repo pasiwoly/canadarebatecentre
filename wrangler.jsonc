@@ -1,0 +1,17 @@
+{
+  "name": "canadarebatecentre",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "canadarebatecentre",
+      "database_id": "33dff921-28b3-4e7a-b53f-5ac6b61d5d1e"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ]
+}
