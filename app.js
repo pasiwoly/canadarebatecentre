@@ -37,7 +37,7 @@
   function checkboxes() { const root = findField.root || document; return $$('input[type="checkbox"]', root === document ? null : root); }
   function boxBy(pattern, fallbackIndex) { return checkboxes().find(el => pattern.test(labelText(el))) || checkboxes()[fallbackIndex] || null; }
   async function submitApply(btn) { findField.root = btn.closest("form,section") || document;
-    const nameEl = findField(["name", "fullName", "full_name", "clientName", "hName"], [/full name/, /^name/]);
+    const nameEl = findField(["name", "fullName", "full_name", "clientName", "hName"], [/full.*name/, /legal name/, /name/]);
     const emailEl = findField(["email", "hEmail"], [/email/], ["email", "text"]);
     const phoneEl = findField(["phone", "hPhone"], [/phone/]);
     const dobEl = findField(["dob", "dateOfBirth", "date_of_birth"], [/date of birth/, /dob/]);
