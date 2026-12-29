@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RebateBridge — Fund the Rebate. Get Paid Today.</title>
+  <meta name="description" content="Simple financing for HVAC contractors. We fund the heat-pump rebate. You install and get paid the same day.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Instrument Serif', Georgia, serif;
+      background: #f7f4ef;
+      color: #212c33;
+      line-height: 1.5;
+      font-size: 17px;
+    }
+    .top-banner {
+      background: #f0ebe3;
+      border-bottom: 1px solid rgba(33,44,51,0.1);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #5a6570;
+    }
+    header {
+      background: #f7f4ef;
+      border-bottom: 1px solid rgba(33,44,51,0.08);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px;
+      color: #d4af37;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .header-actions a, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 22px;
+      background: #2d3a50;
+      color: #f9f7f1;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .header-actions a:hover, .btn:hover { background: #212c33; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: #212c33;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .hero p {
+      font-size: 20px;
+      max-width: 620px;
+      margin: 0 auto 36px;
+      color: #3a3b45;
+    }
+    .section { padding: 72px 0; }
+    .section h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 48px;
+      color: #212c33;
+      font-weight: 400;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 32px;
+    }
+    .step {
+      text-align: center;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: #2d3a50;
+      color: #f9f7f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin: 0 auto 16px;
+      font-size: 18px;
+    }
+    .step h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .example {
+      background: #2d3a50;
+      color: #f9f7f1;
+      border-radius: 16px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .example h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36px;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+    }
+    .example-grid strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      color: #d4af37;
+      margin-bottom: 4px;
+    }
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 36px;
+    }
+    .benefit h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .faq {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .faq details {
+      border-bottom: 1px solid rgba(33,44,51,0.12);
+      padding: 18px 0;
+    }
+    .faq summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      font-size: 17px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq p { margin-top: 10px; color: #3a3b45; }
+    form {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #f9f6f0;
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid rgba(33,44,51,0.08);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d5d0c8;
+      border-radius: 8px;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 16px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #2d3a50;
+      outline-offset: 1px;
+    }
+    footer {
+      background: #212c33;
+      color: #b8c0c8;
+      text-align: center;
+      padding: 32px 16px;
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 50px 0 40px; }
+      .hero h1 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">Simple financing for HVAC contractors</div>
+
+  <header>
+    <div class="nav">
+      <a href="/" class="logo">RebateBridge</a>
+      <div class="header-actions">
+        <a href="#apply">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Fund the rebate.<br><span style="color:#d4af37;">Get paid today.</span></h1>
+      <p>We finance the heat-pump rebate portion for eligible homeowners. You install the system. You receive payment the same day the job is complete.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="steps" style="display:flex; flex-direction:column; align-items:center; gap:0;">
+        <div class="step" style="text-align:center; max-width:320px;">
+          <div class="step-num">1</div>
+          <h3>You sell the job</h3>
+          <p>Client signs with you and applies with us.</p>
+        </div>
+        <div style="font-size:32px; color:#d4af37; margin:8px 0;">↓</div>
+        <div class="step" style="text-align:center; max-width:320px;">
+          <div class="step-num">2</div>
+          <h3>You install</h3>
+          <p>Send us pictures of the completed job.</p>
+        </div>
+        <div style="font-size:32px; color:#d4af37; margin:8px 0;">↓</div>
+        <div class="step" style="text-align:center; max-width:320px;">
+          <div class="step-num">3</div>
+          <h3>We pay you</h3>
+          <p>Wire arrives the same day. You’re finished.</p>
+        </div>
+        <div style="font-size:32px; color:#d4af37; margin:8px 0;">↓</div>
+        <div class="step" style="text-align:center; max-width:320px;">
+          <div class="step-num">4</div>
+          <h3>They repay us</h3>
+          <p>Client handles the rebate. We collect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f0ebe3;">
+    <div class="container">
+      <h2>Simple example</h2>
+      <div class="example">
+        <h3>$10,650 job</h3>
+        <div class="example-grid">
+          <div><strong>$650</strong>Deposit to you</div>
+          <div><strong>$10,000</strong>We finance</div>
+          <div><strong>$650</strong>Our fee</div>
+          <div><strong>$9,350</strong>Wired to you</div>
+        </div>
+        <p style="margin-top:28px; opacity:0.85;">You net $10,000. No chasing the rebate. No collections.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Why contractors use it</h2>
+      <div class="benefits">
+        <div class="benefit">
+          <h3>Close more jobs</h3>
+          <p>Homeowners who qualify for the rebate but can’t front the full amount can still move forward.</p>
+        </div>
+        <div class="benefit">
+          <h3>Paid the same day</h3>
+          <p>No waiting on government processing or customer cash flow after the job is done.</p>
+        </div>
+        <div class="benefit">
+          <h3>No collections risk</h3>
+          <p>We take the homeowner credit risk. You keep the install, warranty, and customer relationship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="background:#f0ebe3;">
+    <div class="container">
+      <h2>Answers</h2>
+      <div class="faq">
+        <details>
+          <summary>Does the homeowner apply for the rebate themselves?</summary>
+          <p>Yes. Federal rules require the homeowner to submit their own application. We provide a clear checklist so it is simple for them.</p>
+        </details>
+        <details>
+          <summary>What if the rebate is delayed or denied?</summary>
+          <p>The homeowner still owes the financed amount. It converts to a monthly plan. You are not involved in collection.</p>
+        </details>
+        <details>
+          <summary>Do you handle installation or warranty?</summary>
+          <p>No. You install and provide the warranty. We only provide the financing.</p>
+        </details>
+        <details>
+          <summary>How quickly do you pay?</summary>
+          <p>Same day or next business day after verified completion for approved contractors.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="container">
+      <h2>Start a job for your client</h2>
+      <p class="lead" style="text-align:center; margin-bottom:32px;">Enter a few details, then send them the application link.</p>
+      <form onsubmit="return false;" style="max-width:480px; margin:0 auto; background:#fff; padding:32px; border-radius:16px;">
+        <label>Your company name</label>
+        <input type="text" placeholder="ABC Heating & Cooling" required>
+
+        <label>Client’s first name</label>
+        <input type="text" placeholder="Joe" required>
+
+        <label>Job address</label>
+        <input type="text" placeholder="Start typing the address..." required>
+
+        <label>Estimated install amount</label>
+        <input type="text" placeholder="$12,000" required>
+
+        <label>How much is the client borrowing?</label>
+        <input type="text" name="amount" placeholder="$10,000" required>
+
+        <button class="btn" type="button" onclick="showClientForm()" style="width:100%; border:none; cursor:pointer; margin-top:8px;">Generate client link</button>
+        <p class="note">You’ll get a unique link to text or email to the homeowner.</p>
+      </form>
+
+      <div id="clientPreview" style="display:none; margin-top:24px; padding:32px; background:#fff; border-radius:16px; max-width:480px; margin-left:auto; margin-right:auto;">
+        <h3 style="text-align:center; margin-bottom:16px; font-weight:400;">Client application</h3>
+        <label>Full legal name</label>
+        <input type="text" placeholder="First and last">
+        <label>Date of birth</label>
+        <input type="date">
+        <label>Address</label>
+        <input type="text" placeholder="Home address">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label>Phone</label>
+            <input type="tel" placeholder="(416) 555-1234">
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com">
+          </div>
+        </div>
+        <label>Amount borrowing</label>
+        <input id="clientAmount" type="text" readonly>
+        <div id="clientPayment" style="background:#f0ebe3; border-radius:12px; padding:12px; text-align:center; margin:12px 0; font-size:15px;"></div>
+        <label style="display:flex; gap:8px; font-size:14px;"><input type="checkbox"> I agree to the terms and conditions</label>
+        <button type="button" onclick="showApproved()" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; margin-top:12px; font-family:inherit; font-size:16px; cursor:pointer;">Continue</button>
+      </div>
+
+      <div id="approvedSection" style="display:none; margin-top:32px; text-align:center; max-width:480px; margin-left:auto; margin-right:auto;">
+        <h1 style="font-size:48px; color:#d4af37; font-weight:400; margin-bottom:8px;">You’re approved.</h1>
+        <p style="color:#5a6570; margin-bottom:24px;">The rebate bridge is ready.</p>
+
+        <form style="text-align:left; background:#fff; padding:24px; border-radius:16px;">
+          <label>Payment method</label>
+          <select id="payMethod" style="width:100%; padding:12px; border:1px solid #e0dcd4; border-radius:10px; font-family:inherit; font-size:16px; margin-bottom:16px; background:#faf8f5;" onchange="togglePay()">
+            <option value="visa">Visa / Credit card (+3% fee)</option>
+            <option value="bank">Bank account (ACH / PAD)</option>
+          </select>
+
+          <div id="visaFields">
+            <div style="font-size:13px; color:#8a8680; margin-bottom:10px;">A 3% processing fee applies to credit card payments.</div>
+            <label>Card number</label>
+            <input type="text" placeholder="4242 4242 4242 4242">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <label>Expiry</label>
+                <input type="text" placeholder="MM/YY">
+              </div>
+              <div>
+                <label>CVC</label>
+                <input type="text" placeholder="123">
+              </div>
+            </div>
+          </div>
+
+          <div id="bankFields" style="display:none;">
+            <label>Institution / Transit / Account</label>
+            <input type="text" placeholder="000 / 12345 / 1234567">
+          </div>
+
+          <label style="display:flex; gap:8px; font-size:14px; margin:12px 0;">
+            <input type="checkbox" required> I authorize charging this method after the 45-day grace period.
+          </label>
+          <label style="display:flex; gap:8px; font-size:14px; margin-bottom:16px;">
+            <input type="checkbox" required> I agree to the terms and conditions of the loan.
+          </label>
+
+          <button type="button" style="width:100%; height:48px; background:#2d3a50; color:#fff; border:none; border-radius:999px; font-family:inherit; font-size:16px; cursor:pointer;">Authorize payment method</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      RebateBridge — Draft materials only. Legal review required before use with contractors or homeowners.
+    </div>
+  </footer>
+<script>
+  function showClientForm() {
+    const amount = document.querySelector('input[name="amount"]').value.replace(/[^0-9.]/g, '') || '10000';
+    document.getElementById('clientAmount').value = '$' + Number(amount).toLocaleString();
+    const rate = 0.2499 / 12;
+    const n = 24;
+    const payment = amount * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
+    document.getElementById('clientPayment').innerHTML = 'After 45-day grace period<br><strong style="color:#d4af37; font-size:22px;">$' + payment.toFixed(2) + '</strong><br>per month<br>pay the full balance anytime';
+    document.getElementById('clientPreview').style.display = 'block';
+    document.getElementById('clientPreview').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showApproved() {
+    document.getElementById('approvedSection').style.display = 'block';
+    document.getElementById('approvedSection').scrollIntoView({ behavior: 'smooth' });
+    startConfetti();
+  }
+
+  function startConfetti() {
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '9999';
+    document.body.appendChild(canvas);
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const pieces = [];
+    const colors = ['#d4af37', '#2d3a50', '#f7f4ef', '#e8d48b', '#ffffff'];
+    for (let i = 0; i < 100; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 3 + 2,
+        rot: Math.random() * 360,
+        rotSpeed: Math.random() * 6 - 3
+      });
+    }
+    let running = true;
+    function draw() {
+      if (!running) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+        p.y += p.speed;
+        p.rot += p.rotSpeed;
+        if (p.y > canvas.height) { p.y = -20; p.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+    setTimeout(() => {
+      running = false;
+      canvas.remove();
+    }, 6000);
+  }
+  function togglePay() {
+    const method = document.getElementById('payMethod').value;
+    document.getElementById('visaFields').style.display = method === 'visa' ? 'block' : 'none';
+    document.getElementById('bankFields').style.display = method === 'bank' ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>

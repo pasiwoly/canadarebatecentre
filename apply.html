@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply — RebateBridge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Instrument Serif', Georgia, serif;
+      background: #f7f4ef;
+      color: #212c33;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 26px;
+      color: #d4af37;
+      text-decoration: none;
+    }
+    .progress {
+      font-size: 15px;
+      color: #5a6570;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(33,44,51,0.06);
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: #212c33;
+    }
+    h1 span { color: #d4af37; }
+    .sub {
+      color: #5a6570;
+      margin-bottom: 32px;
+      font-size: 17px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #3a3b45;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e0dcd4;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 17px;
+      margin-bottom: 20px;
+      background: #faf8f5;
+    }
+    input:focus, select:focus {
+      outline: 2px solid #2d3a50;
+      outline-offset: 1px;
+    }
+    .btn {
+      width: 100%;
+      height: 52px;
+      background: #2d3a50;
+      color: #f9f7f1;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn:hover { background: #212c33; }
+    .note {
+      text-align: center;
+      font-size: 13px;
+      color: #8a8680;
+      margin-top: 16px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 32px 24px; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">RebateBridge</a>
+    <div class="progress">Step 1 of 2</div>
+  </header>
+
+  <main>
+    <div class="card">
+      <form action="approved.html" method="get" onsubmit="return goToApproved(event);">
+        <label>Full legal name</label>
+        <input type="text" placeholder="First and last" required>
+
+        <label>Date of birth</label>
+        <input type="date" required>
+
+        <label>Address of the home</label>
+        <input id="address" type="text" placeholder="Start typing your address..." autocomplete="address-line1" required>
+
+        <div class="row">
+          <div>
+            <label>Phone</label>
+            <input type="tel" placeholder="(416) 555-1234" required>
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+
+        <label>Amount you are borrowing</label>
+        <input id="borrowAmount" type="number" placeholder="10000" min="1000" step="100" required oninput="updatePayment()">
+
+        <div id="paymentBox" style="background:#f0ebe3; border-radius:12px; padding:16px; margin-bottom:20px; text-align:center; display:none;">
+          <div style="font-size:14px; color:#5a6570;">After 45-day grace period</div>
+          <div id="monthlyPayment" style="font-size:28px; color:#d4af37; margin:4px 0;">$0</div>
+          <div style="font-size:14px; color:#5a6570;">per month</div>
+          <div style="font-size:14px; color:#5a6570; margin-top:8px;">pay the full balance anytime</div>
+        </div>
+          <input type="checkbox" required style="width:auto; margin-top:4px;">
+          I authorize RebateBridge to obtain my credit report. After the 45-day grace period this becomes a 2-year loan I can pay off anytime.
+        </label>
+
+        <label style="display:flex; align-items:flex-start; gap:10px; font-size:15px; margin-bottom:20px;">
+          <input type="checkbox" required style="width:auto; margin-top:4px;">
+          I agree to the <a href="#" onclick="document.getElementById('terms').style.display='block'; return false;" style="color:#2d3a50;">terms and conditions</a> of the loan.
+        </label>
+
+        <div id="terms" style="display:none; font-size:11px; color:#8a8680; line-height:1.45; margin-bottom:16px; max-height:220px; overflow-y:auto; padding:12px; background:#faf8f5; border-radius:8px;">
+          <strong>Rebate Bridge Loan Terms (Draft)</strong><br><br>
+          1. Grace period: You have 45 days from job completion to repay the full amount from your government rebate with no interest.<br>
+          2. Conversion: If the balance is not paid in full within 45 days, the remaining amount automatically converts to a 24-month installment loan at 24.99% APR.<br>
+          3. Payments: Monthly payments will be collected by pre-authorized debit from the bank account you provide. The first payment is due on the day after the grace period ends.<br>
+          4. Prepayment: You may pay any extra amount or the full remaining balance at any time with no penalty or fee.<br>
+          5. Eligibility: Financing is subject to credit approval. A credit score of 650 or higher is required for automatic approval in this demo.<br>
+          6. Rebate responsibility: You must apply for the government rebate yourself. RebateBridge does not apply on your behalf and is not responsible if the rebate is reduced or denied.<br>
+          7. Default: Missed payments may result in late fees, accelerated balance, collection action, and reporting to credit bureaus.<br>
+          8. Security: You grant a security interest in the financed equipment under the Personal Property Security Act until the balance is paid in full.<br>
+          9. Changes: RebateBridge may update these terms with notice. Continued use after notice constitutes acceptance.<br>
+          10. Governing law: These terms are governed by the laws of Ontario, Canada.<br><br>
+          This is draft language for demonstration only and requires full legal review before any real use.
+        </div>
+
+        <button class="btn" type="submit">Continue</button>
+        <p class="note">Next: income confirmation and bank details for repayment. We never ask for your SIN.</p>
+      </form>
+    </div>
+  </main>
+</body>
+<script>
+  // Browser autocomplete is enabled via the autocomplete attribute.
+  // For full Google Places dropdown, replace with your Google Places API key below.
+  function initAutocomplete() {
+    const input = document.getElementById('address');
+    if (window.google && google.maps && google.maps.places) {
+      new google.maps.places.Autocomplete(input, {
+        types: ['address'],
+        componentRestrictions: { country: 'ca' }
+      });
+    }
+  }
+  // Uncomment and add your key to enable Google Places:
+  // const s = document.createElement('script');
+  // s.src = 'https://maps.googleapis.com/maps/api/js?key=YOUR_KEY&libraries=places&callback=initAutocomplete';
+  </script>
+<script>
+  function updatePayment() {
+    const amount = parseFloat(document.getElementById('borrowAmount').value) || 0;
+    const box = document.getElementById('paymentBox');
+    const display = document.getElementById('monthlyPayment');
+    if (amount >= 1000) {
+      const rate = 0.2499 / 12;
+      const n = 24;
+      const payment = amount * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
+      display.textContent = '$' + payment.toFixed(2);
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  // Pre-fill amount from contractor link
+  const params = new URLSearchParams(window.location.search);
+  const prefill = params.get('amount');
+  if (prefill) {
+    document.getElementById('borrowAmount').value = prefill.replace(/[^0-9.]/g, '');
+    updatePayment();
+  }
+
+  function goToApproved(e) {
+    e.preventDefault();
+    const amount = document.getElementById('borrowAmount').value || 10000;
+    // Demo: always treat as approved (credit > 650)
+    window.location.href = 'approved.html?amount=' + amount;
+    return false;
+  }
+</script>
+</html>
