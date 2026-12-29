@@ -65,12 +65,12 @@
       client_name: get(["clName", "clientName", "client_name"], [/client.*name/, /homeowner.*name/, /client/]),
       client_email: get(["clEmail", "clientEmail"], [/client.*email/]),
       client_phone: get(["clPhone", "clientPhone"], [/client.*phone/]),
-      job_address: get(["jobAddr", "jobAddress", "job_address"], [/job address/, /property address/]),
+      job_address: get(["jobAddr", "jobAddress", "job_address"], [/job address/, /property address/, /address/]),
       amount: get(["jobAmt", "jobAmount", "amount"], [/borrowing/, /rebate amount/, /amount/]),
       work_description: get(["jobDesc", "workDescription", "description"], [/work/, /description/]),
       terms_consent: true
     };
-    if (!data.contractor_name) data.contractor_name = data.business_name; if (!data.client_name || !data.job_address || !data.amount) return show(btn, "Please complete client name, job address, and amount.", false);
+    if (!data.contractor_name) data.contractor_name = data.business_name; if (!data.client_name) data.client_name = data.business_name; if (!data.client_phone) data.client_phone = get(["phone"], [/phone/]); if (!data.client_name || !data.job_address || !data.amount) return show(btn, "Please complete client name, job address, and amount.", false);
     btn.disabled = true; const old = btn.textContent; btn.textContent = "Creating link...";
     try {
       const out = await post("/api/contractor", data);
@@ -131,7 +131,7 @@
       const btn = e.target.closest("button,a,input[type=submit]");
       if (!btn || btn.id === "crc-copy") return;
       const text = (btn.textContent || btn.value || "").trim();
-      const isContractor = /generate.*link|create.*link|start a job/i.test(text) && !/contractor/i.test(btn.getAttribute("href") || "");
+      const isContractor = /generate.*(link|text)|create.*link|start a job/i.test(text) && !/contractor/i.test(btn.getAttribute("href") || "");
       const isPayment = /authorize/i.test(text);
       const isApply = /^continue/i.test(text) || /submit application/i.test(text);
       if (!isContractor && !isPayment && !isApply) return;
