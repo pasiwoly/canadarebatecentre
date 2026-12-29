@@ -8,7 +8,7 @@ const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const truthy = (v) => v === true || v === "true" || v === "on" || v === 1 || v === "1";
 const uid = () => crypto.randomUUID();
 const token = () => { const b = new Uint8Array(24); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2, "0")).join(""); };
-const SENSITIVE = /sin|social|card|cvc|cvv|expiry|bank|account_?number|routing|transit|institution/i;
+const SENSITIVE = /(^|_)(sin|card|cvc|cvv|bank|transit|institution|routing)(_|$)|social|expiry|account_?number/i;
 function safePayload(body) { const out = {}; for (const [k, v] of Object.entries(body || {})) { if (SENSITIVE.test(k) || k === "website" || k === "company_website") continue; out[k] = typeof v === "string" ? clean(v, 1000) : v; } return out; }
 async function ensureTables(db) {
   await db.batch([
