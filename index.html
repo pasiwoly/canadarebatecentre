@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RebateBridge — Fund the Rebate. Get Paid Today.</title>
+  <title>Canada Rebate Centre — Fund the Rebate. Get Paid Today.</title>
   <meta name="description" content="Simple financing for HVAC contractors. We fund the heat-pump rebate. You install and get paid the same day.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -351,7 +351,7 @@ function initMap() {
           </select>
 
           <div id="visaFields">
-            <div style="font-size:13px; color:#8a8680; margin-bottom:10px;">A 3% processing fee applies to credit card payments.</div>
+            <div style="font-size:13px; color:#8a8680; margin-bottom:10px;">a 3.5% processing fee applies to credit card payments.</div>
             <label>Card number</label>
             <input type="text" placeholder="4242 4242 4242 4242">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
@@ -372,7 +372,7 @@ function initMap() {
           </div>
 
           <label style="display:flex; gap:8px; font-size:14px; margin:12px 0;">
-            <input type="checkbox" required> I authorize charging this method after the 45-day grace period.
+            <input type="checkbox" required> I authorize charging this method after the 60-day grace period.
           </label>
           <label style="display:flex; gap:8px; font-size:14px; margin-bottom:16px;">
             <input type="checkbox" required> I agree to the terms and conditions of the loan.
@@ -465,7 +465,7 @@ function initMap() {
 
   <footer>
     <div class="container">
-      RebateBridge — Draft materials only. Legal review required before use with contractors or homeowners.
+      Canada Rebate Centre — Draft materials only. Legal review required before use with contractors or homeowners.
     </div>
   </footer>
 <script>
@@ -475,7 +475,7 @@ function showClientForm() {
     const rate = 0.1999 / 12;
     const n = 24;
     const payment = amount * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
-    document.getElementById('clientPayment').innerHTML = 'After 45-day grace period<br><strong style="color:#d4af37; font-size:22px;">$' + payment.toFixed(2) + '</strong><br>per month<br>pay the full balance anytime';
+    document.getElementById('clientPayment').innerHTML = 'After 60-day grace period<br><strong style="color:#d4af37; font-size:22px;">$' + payment.toFixed(2) + '</strong><br>per month<br>pay the full balance anytime';
     document.getElementById('clientPreview').style.display = 'block';
     document.getElementById('clientPreview').scrollIntoView({ behavior: 'smooth' });
 
