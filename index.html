@@ -450,6 +450,15 @@ function initMapLegacyUnused() {
     document.getElementById('clientPayment').innerHTML = 'After 45-day grace period<br><strong style="color:#d4af37; font-size:22px;">$' + payment.toFixed(2) + '</strong><br>per month<br>pay the full balance anytime';
     document.getElementById('clientPreview').style.display = 'block';
     document.getElementById('clientPreview').scrollIntoView({ behavior: 'smooth' });
+
+    // Open text app with the site link
+    const phone = document.querySelector('input[type="tel"]').value.replace(/\D/g, '');
+    const message = encodeURIComponent('Canada Rebate Centre client application: https://canadarebatecentre.com');
+    if (phone) {
+      window.location.href = 'sms:' + phone + '?body=' + message;
+    } else {
+      window.location.href = 'sms:?body=' + message;
+    }
   }
 
   function showApproved() {
