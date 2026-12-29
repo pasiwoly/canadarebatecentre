@@ -28,7 +28,7 @@ async function notify(env, subject, name, amount, createdAt) {
   const mailer = env.NOTIFY || env.EMAIL;
   if (!mailer) return false;
   const text = subject + "\nName: " + name + "\nAmount: $" + Number(amount || 0).toFixed(2) + "\nTime: " + createdAt + "\nAdmin: https://canadarebatecentre.ca/admin\n";
-  try { if (typeof mailer.send === "function") { await mailer.send({ to: OWNER_EMAIL, from: "notifications@canadarebatecentre.ca", subject, text }); return true; } const r = await mailer.fetch("https://notify/send", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ subject, text }) }); return r.ok; } catch (e) { console.log("notification failed", String(e && e.message || e)); return false; }
+  try { if (typeof mailer.send === "function") { await mailer.send({ to: OWNER_EMAIL, from: "notifications@canadarebatecentre.ca", subject, text }); return true; } const r = await mailer.fetch("https://notify/send", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ subject, text }) }); const detail = await r.text(); if (!r.ok) console.log("notification failed", r.status, detail); return r.ok ? true : ("HTTP " + r.status + " " + detail.slice(0, 300)); } catch (e) { console.log("notification failed", String(e && e.message || e)); return String(e && e.message || e); }
 }
 export async function onRequest(context) {
   const { request, env } = context;
