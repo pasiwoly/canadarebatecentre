@@ -152,7 +152,7 @@
 
         <label style="display:flex; align-items:flex-start; gap:10px; font-size:15px; margin-bottom:20px;">
           <input type="checkbox" required style="width:auto; margin-top:4px;">
-          I agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:#2d3a50;">Terms and Conditions of Financing</a>.</label><label style="display:flex; align-items:flex-start; gap:10px; font-size:15px; margin-bottom:20px;"><input type="checkbox" required style="width:auto; margin-top:4px;"> I authorize pre-authorized debit payments from my bank account and credit card payments, subject to a 3.5% credit card processing fee. of the loan.
+          I agree to the <a href="terms.html" onclick="var s=this.closest('form,section,main');var d=s?s.querySelector('.fullTerms'):document.querySelector('.fullTerms');if(d){d.style.display='block';d.scrollIntoView({behavior:'smooth'});}return false;" style="color:#2d3a50; text-decoration:underline;">Terms and Conditions of Financing</a>.</label><div class="fullTerms" style="display:none; margin:16px 0; text-align:left;"><iframe src="terms.html" title="Terms and Conditions of Financing" style="width:100%; height:600px; border:1px solid #ccc; background:#fff;"></iframe></div><label style="display:none;"> of the loan.
         </label>
 
         <div id="terms" style="display:block; font-size:11px; color:#8a8680; line-height:1.45; margin-bottom:16px; max-height:220px; overflow-y:auto; padding:12px; background:#faf8f5; border-radius:8px;">
@@ -175,7 +175,7 @@
       </form>
     </div>
   </main>
-</body>
+<footer style="text-align:center; padding:20px;"><a href="terms.html">Terms and Conditions</a></footer></body>
 <script>
   // Browser autocomplete is enabled via the autocomplete attribute.
   // For full Google Places dropdown, replace with your Google Places API key below.
