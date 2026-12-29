@@ -12,8 +12,8 @@
     return (t + " " + (el.placeholder || "") + " " + (el.name || "") + " " + (el.id || "")).toLowerCase();
   }
   function findField(ids, patterns, types) {
-    const root = findField.root || document; const direct = byIds(ids); if (direct && (root === document || root.contains(direct))) return direct;
-    return $$("input,textarea,select", root === document ? null : root).find(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))) || null;
+    const root = findField.root || document; const direct = byIds(ids); if (direct && val(direct) && (root === document || root.contains(direct))) return direct;
+    const matches = $$("input,textarea,select", root === document ? null : root).filter(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))); const filled = matches.find(el => val(el)); if (filled) return filled; if (root !== document) { const all = $$("input,textarea,select").filter(el => (!types || types.includes(el.type)) && patterns.some(p => p.test(labelText(el)))); const f2 = all.find(el => val(el)); if (f2) return f2; } return matches[0] || null;
   }
   function statusBox(anchor) {
     let box = $("#crc-status");
