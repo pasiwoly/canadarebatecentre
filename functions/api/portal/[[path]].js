@@ -182,7 +182,7 @@ async function customerData(env, email) {
     amount_financed: r.amount_financed ?? null,
     monthly_payment: r.monthly_payment ?? null,
     term_months: r.term_months ?? null,
-    status: 'Received — under review',
+    status: r.status || 'Received — under review',
   }));
   const tokens = new Set((apps.results || []).map(r => r.contractor_job_token || r.job_token || r.token).filter(Boolean));
   let jobRows = jobs.results || [];
