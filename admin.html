@@ -86,7 +86,7 @@ function section(title,type,rows,cols){
  const table=el('table'),thead=el('thead'),htr=el('tr');
  cols.forEach(c=>htr.appendChild(el('th',c[0])));htr.appendChild(el('th',''));thead.appendChild(htr);table.appendChild(thead);
  const tbody=el('tbody');
- filtered.forEach(r=>{const tr=el('tr');cols.forEach(c=>tr.appendChild(el('td',c[1](r))));
+ filtered.forEach(r=>{const tr=el('tr');cols.forEach(c=>{const td=el('td');const v=c[1](r);if(v instanceof Node)td.appendChild(v);else td.textContent=v==null?'':String(v);tr.appendChild(td);});
  const td=el('td'),b=el('button','Delete');b.className='small danger';
  b.onclick=async()=>{if(!confirm('Delete this record permanently?'))return;b.disabled=true;
  const{r:res,d}=await api('/api/admin?type='+encodeURIComponent(type)+'&id='+encodeURIComponent(r.id),{method:'DELETE'});
@@ -103,7 +103,7 @@ function render(){
  out.appendChild(section('Applications','applications',apps,[
  ['Date',r=>pick(r,['created_at'])],['Name',r=>pick(r,['name'])],['Email',r=>pick(r,['email'])],['Phone',r=>pick(r,['phone'])],
  ['Address',r=>pick(r,['address','property_address'])],['Rebate amount',r=>money(r.rebate_amount)],['Amount financed',r=>money(r.amount_financed)],
- ['Credit consent',r=>yes(r.credit_consent)],['Terms consent',r=>yes(r.terms_consent)]]));
+ ['Status',r=>{const s=document.createElement('select');['Received — under review','Approved','Funded','Declined'].forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=o;if((r.status||'Received — under review')===o)op.selected=true;s.appendChild(op);});s.onchange=async()=>{s.disabled=true;const{r:res,d}=await api('/api/admin/status',{method:'POST',body:JSON.stringify({id:r.id,status:s.value})});if(!res.ok)$('dasherr').textContent=d.error||'Status update failed.';s.disabled=false;};return s;}],['Monthly payment',r=>{const P=Number(r.amount_financed||r.rebate_amount)||0;const q=0.1999/12;return money(P*q/(1-Math.pow(1+q,-24)));}],['Paid to date',r=>money(0)],['Balance',r=>money(Number(r.amount_financed||r.rebate_amount)||0)],['ACH / PAD',r=>{const a=(DATA.authorizations||[]).find(x=>(x.email||'').toLowerCase()===(r.email||'').toLowerCase());return a?(a.pad_authorization?'Yes — '+a.created_at:'No'):'No';}],['Credit consent',r=>yes(r.credit_consent)],['Terms consent',r=>yes(r.terms_consent)]]));
  out.appendChild(section('Contractor jobs','jobs',jobs,[
  ['Date',r=>pick(r,['created_at'])],['Company',r=>pick(r,['business_name','company','contractor_name'])],['Contractor',r=>pick(r,['contractor_name'])],
  ['Contractor email',r=>pick(r,['contractor_email'])],['Client',r=>pick(r,['client_name'])],['Client email',r=>pick(r,['client_email'])],
