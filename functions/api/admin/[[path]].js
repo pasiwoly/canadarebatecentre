@@ -217,7 +217,7 @@ export async function onRequest(context) {
       await env.DB.prepare('DELETE FROM ' + table + ' WHERE id = ?').bind(id).run();
       return json({ ok: true });
     }
-    if (sub === 'test-records' && request.method === 'DELETE') {
+    if (sub === 'status' && request.method === 'POST') { if (!csrfOk(request)) return json({ ok: false, error: 'Invalid request.' }, 403); let b = {}; try { b = await request.json(); } catch {} const allowed = ['Received — under review', 'Approved', 'Funded', 'Declined']; if (!b.id || !allowed.includes(b.status)) return json({ ok: false, error: 'Invalid status.' }, 400); try { await env.DB.prepare("ALTER TABLE applications ADD COLUMN status TEXT DEFAULT 'Received — under review'").run(); } catch {} await env.DB.prepare('UPDATE applications SET status = ? WHERE id = ?').bind(b.status, b.id).run(); return json({ ok: true, status: b.status }); } if (sub === 'test-records' && request.method === 'DELETE') {
       if (!csrfOk(request)) return json({ ok: false, error: 'Invalid request.' }, 403);
       const statements = [
         "DELETE FROM applications WHERE name LIKE 'TEST%' OR email = 'test@example.com'",
