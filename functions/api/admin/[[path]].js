@@ -73,16 +73,18 @@ async function ensureTables(env) {
     id TEXT PRIMARY KEY, email TEXT NOT NULL, code_hash TEXT NOT NULL, salt TEXT NOT NULL,
     expires_at TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
     used_at TEXT, created_at TEXT NOT NULL)`).run();
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT, created_at TEXT)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, count INTEGER, window_start INTEGER)').run();
 }
-// Returns true when the limit (5/hour) is exceeded. Records the attempt either way.
+// Max 5 code requests per hour per bucket (IP and email), using the
+// existing rate_limits schema (key / count / window_start).
 async function rateLimited(env, bucket) {
-  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-  const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM rate_limits WHERE bucket = ? AND created_at >= ?')
-    .bind(bucket, since).first();
-  await env.DB.prepare('INSERT INTO rate_limits (bucket, created_at) VALUES (?, ?)')
-    .bind(bucket, new Date().toISOString()).run();
-  return (row?.n || 0) >= 5;
+  const now = Math.floor(Date.now() / 1000);
+  const win = now - (now % 3600);
+  const key = bucket + ':' + win;
+  await env.DB.prepare('INSERT INTO rate_limits (key, count, window_start) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1')
+    .bind(key, win).run();
+  const row = await env.DB.prepare('SELECT count FROM rate_limits WHERE key = ?').bind(key).first();
+  return (row?.count || 0) > 5;
 }
 function stripSensitive(row) {
   const out = { ...row };
@@ -218,9 +220,9 @@ export async function onRequest(context) {
     if (sub === 'test-records' && request.method === 'DELETE') {
       if (!csrfOk(request)) return json({ ok: false, error: 'Invalid request.' }, 403);
       const statements = [
-        "DELETE FROM applications WHERE name LIKE 'TEST%' OR email LIKE 'test%'",
-        "DELETE FROM contractor_jobs WHERE contractor_name LIKE 'TEST%' OR client_name LIKE 'TEST%' OR contractor_email LIKE 'test%' OR client_email LIKE 'test%'",
-        "DELETE FROM payment_authorizations WHERE name LIKE 'TEST%' OR email LIKE 'test%'",
+        "DELETE FROM applications WHERE name LIKE 'TEST%' OR email = 'test@example.com'",
+        "DELETE FROM contractor_jobs WHERE contractor_name LIKE 'TEST%' OR client_name LIKE 'TEST%' OR contractor_email = 'test@example.com' OR client_email = 'test@example.com'",
+        "DELETE FROM payment_authorizations WHERE name LIKE 'TEST%' OR email = 'test@example.com'",
       ];
       for (const sql of statements) {
         try { await env.DB.prepare(sql).run(); } catch {}
