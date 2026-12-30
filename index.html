@@ -655,20 +655,42 @@ function initMap() {
     const payment = principal * (monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
     return payment.toFixed(2);
   }
-  function showHomeownerApproved() {
+  async function showHomeownerApproved() {
     const form = document.querySelector('#homeowner form');
     const name = form.querySelector('[name="full-name"]')?.value || '';
     const email = form.querySelector('[name="email"]')?.value || '';
     const phone = form.querySelector('[name="phone"]')?.value || '';
+    const dob = form.querySelector('input[type="date"]')?.value || '';
+    const address = form.querySelector('input[placeholder*="address"]')?.value || '';
     const amount = form.querySelector('[name="amount-borrowing"]')?.value || '$10,000';
-    document.getElementById('hoName').value = name;
-    document.getElementById('hoEmail').value = email;
-    document.getElementById('hoPhone').value = phone;
-    document.getElementById('hoAmount').value = amount;
-    document.getElementById('homeownerMonthlyAmount').textContent = '$' + calcMonthly(amount);
-    document.getElementById('homeownerApproved').style.display = 'block';
-    runConfetti();
-    document.getElementById('homeownerApproved').scrollIntoView({behavior:'smooth'});
+    const btn = document.getElementById('homeownerContinue');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    try {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name, email, phone, date_of_birth: dob, address,
+          rebate_amount: amount, credit_consent: true, terms_consent: true
+        })
+      });
+      const out = await res.json();
+      if (!res.ok || out.ok === false) throw new Error(out.error || 'Submission failed');
+      sessionStorage.setItem('crc_application', JSON.stringify({ id: out.id, name, email, amount }));
+      document.getElementById('hoName').value = name;
+      document.getElementById('hoEmail').value = email;
+      document.getElementById('hoPhone').value = phone;
+      document.getElementById('hoAmount').value = amount;
+      document.getElementById('homeownerMonthlyAmount').textContent = '$' + calcMonthly(amount);
+      document.getElementById('homeownerApproved').style.display = 'block';
+      runConfetti();
+      document.getElementById('homeownerApproved').scrollIntoView({behavior:'smooth'});
+    } catch (e) {
+      alert('Could not submit: ' + e.message);
+    }
+    btn.disabled = false;
+    btn.textContent = 'Continue';
   }
   function showApproved() {
     const preview = document.getElementById('clientPreview');
