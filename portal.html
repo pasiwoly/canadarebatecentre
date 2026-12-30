@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Customer Portal — Canada Rebate Centre</title>
+<style>
+:root{--navy:#1e2e44;--gold:#c9a227;--cream:#f7f5ee;--ink:#222;--muted:#5b6470;--line:#ddd6c4;--red:#8b1e1e;--green:#1d6b3c}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;margin:0;background:var(--cream);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+header .wrap,main{max-width:900px;margin:0 auto}header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:22px;color:var(--gold);flex:none}
+h1{font-family:Georgia,'Times New Roman',serif;margin:0;font-size:28px;font-weight:600}h2{font-family:Georgia,serif;color:var(--navy);margin:26px 0 10px}h3{color:var(--navy);margin:0 0 8px}
+.sub{color:#d8dee8;margin:2px 0 0;font-size:14px}main{padding:26px 18px 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(30,46,68,.06);margin-bottom:16px}
+.login{max-width:440px;margin:36px auto}.login h2{margin-top:0}
+label{display:block;font-weight:600;margin:14px 0 6px;color:var(--navy)}
+input{width:100%;padding:12px 14px;border:1px solid #b9b29c;border-radius:9px;font-size:16px;background:#fff}
+#code{font-size:26px;letter-spacing:8px;text-align:center}
+button{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:12px 18px;font-size:16px;cursor:pointer;margin-top:16px}
+button:hover{background:#2a3f5c}button:disabled{opacity:.55;cursor:wait}button.gold{background:var(--gold);color:var(--navy);font-weight:700}
+button.small{padding:8px 14px;font-size:14px;margin:0}button.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.err{color:var(--red);font-weight:600;margin-top:12px;min-height:20px}.okmsg{color:var(--green);font-weight:600;margin-top:12px}
+.hidden{display:none!important}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:6px 0 18px}
+.badge{display:inline-block;background:#e8f2e9;color:var(--green);border:1px solid #b9d6be;border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid #eee6d2;flex-wrap:wrap}
+.rows span{color:var(--muted)}.rows b{text-align:right;word-break:break-word}
+ul.check{padding-left:22px;line-height:1.7}.note{background:#f0ecdd;border-radius:10px;padding:14px}
+a{color:var(--navy)}
+@media(max-width:600px){h1{font-size:23px}.login{margin:14px auto}main{padding:16px 12px 50px}.rows b{text-align:left}}
+</style></head><body>
+<header><div class="wrap"><div class="logo">C</div><div><h1>Canada Rebate Centre</h1><p class="sub">Customer portal — track your application</p></div></div></header>
+<main>
+<section id="login" class="card login hidden">
+<h2>Customer sign-in</h2>
+<p>Enter the email address you used on your application. If an account exists for that email, we will send a one-time 6-digit code. The code expires in 10 minutes.</p>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<button id="request" class="gold" style="width:100%">Email me a code</button>
+<div id="codewrap" class="hidden">
+<label for="code">6-digit code</label>
+<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••">
+<button id="verify" style="width:100%">Sign in</button>
+<button id="resend" class="ghost" style="width:100%">Send a new code</button>
+</div>
+<div id="loginmsg" class="okmsg" role="status"></div><div id="loginerr" class="err" role="alert"></div>
+<p style="margin-top:18px">New here? <a href="/apply">Start an application</a></p>
+</section>
+<section id="dash" class="hidden">
+<div class="toolbar"><div>Signed in as <b id="who"></b></div><button id="logout" class="small ghost">Log out</button></div>
+<div id="dasherr" class="err" role="alert"></div><div id="out"></div>
+<div class="card"><h3>Your financing terms</h3><ul class="check">
+<li>60-day grace period — no payments due</li>
+<li>Then 24 months at 19.99% APR</li>
+<li>3.5% fee on card payments</li>
+<li>Pay anytime, no penalty</li></ul>
+<p class="note">Loan balance and payments will appear here once your financing is funded.</p></div>
+<div class="card"><h3>Next steps</h3><ul class="check">
+<li>Apply for your rebate in your own name (the homeowner)</li>
+<li>Keep your contractor invoice and AHRI documentation</li>
+<li>Watch your email for updates from Canada Rebate Centre</li></ul>
+<p>Questions? Reply to any email from us, or contact Canada Rebate Centre through the <a href="/">home page</a>.</p></div>
+</section>
+<div id="loading" class="card">Loading…</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const HDR={'Content-Type':'application/json','X-Requested-With':'fetch'};
+const money=v=>v==null||v===''?'—':'$'+Number(v).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e;}
+async function api(path,opts){const r=await fetch(path,Object.assign({headers:HDR},opts||{}));let d={};try{d=await r.json();}catch(e){}return{r,d};}
+function showLogin(){$('loading').classList.add('hidden');$('dash').classList.add('hidden');$('login').classList.remove('hidden');}
+function showDash(){$('loading').classList.add('hidden');$('login').classList.add('hidden');$('dash').classList.remove('hidden');}
+async function requestCode(btn){
+ const email=$('email').value.trim();$('loginerr').textContent='';$('loginmsg').textContent='';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('loginerr').textContent='Enter a valid email address.';return;}
+ btn.disabled=true;
+ try{const{r,d}=await api('/api/portal/request-code',{method:'POST',body:JSON.stringify({email})});
+ if(!r.ok)throw new Error(d.error||'Could not send a code. Please try again.');
+ $('codewrap').classList.remove('hidden');
+ $('loginmsg').textContent='If an account exists for that email, a code has been sent. Check your inbox (and spam folder).';
+ $('code').focus();
+ }catch(e){$('loginerr').textContent=e.message;}finally{btn.disabled=false;}}
+async function verify(){
+ const code=$('code').value.trim();$('loginerr').textContent='';
+ if(!/^\d{6}$/.test(code)){$('loginerr').textContent='Enter the 6-digit code from your email.';return;}
+ $('verify').disabled=true;
+ try{const{r,d}=await api('/api/portal/verify-code',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),code})});
+ if(!r.ok)throw new Error(d.error||'Invalid or expired code.');
+ $('code').value='';await load();
+ }catch(e){$('loginerr').textContent=e.message;}finally{$('verify').disabled=false;}}
+function rowsCard(title,pairs,badge){
+ const card=el('div',null,'card');card.appendChild(el('h3',title));
+ if(badge){const p=el('p');p.appendChild(el('span',badge,'badge'));card.appendChild(p);}
+ const rows=el('div',null,'rows');
+ pairs.forEach(([k,v])=>{const d=el('div');d.appendChild(el('span',k));d.appendChild(el('b',v==null||v===''?'—':v));rows.appendChild(d);});
+ card.appendChild(rows);return card;}
+function render(d){
+ $('who').textContent=d.email||'';
+ const out=$('out');out.replaceChildren();
+ const apps=d.applications||[],auths=d.authorizations||[],jobs=d.jobs||[];
+ out.appendChild(el('h2','Your application'+(apps.length===1?'':'s')));
+ if(!apps.length)out.appendChild(el('div','No application found for this email yet.','card'));
+ apps.forEach(a=>out.appendChild(rowsCard('Application — '+(a.name||''),[
+ ['Status',a.status],['Amount requested',money(a.amount_financed||a.rebate_amount)],
+ ['Rebate amount',money(a.rebate_amount)],['Home / job address',a.address],['Submitted',a.created_at]],a.status)));
+ if(jobs.length){out.appendChild(el('h2','Your contractor job'));
+ jobs.forEach(j=>out.appendChild(rowsCard(j.company||'Contractor job',[
+ ['Contractor / company',j.company],['Client',j.client_name],['Job address',j.address],
+ ['Rebate amount',money(j.rebate_amount)],['Created',j.created_at]])));}
+ out.appendChild(el('h2','Payment authorization'));
+ if(!auths.length)out.appendChild(el('div','No payment authorization on file for this email yet.','card'));
+ auths.forEach(a=>out.appendChild(rowsCard('Authorization — '+(a.name||''),[
+ ['PAD (pre-authorized debit) on file',a.pad_authorization?'Yes':'No'],
+ ['Card charge authorization on file',a.charge_authorization?'Yes':'No'],
+ ['Amount',money(a.amount)],['Authorized',a.created_at]])));}
+async function load(){
+ const{r,d}=await api('/api/portal/data');
+ if(r.status===401){showLogin();return;}
+ if(!r.ok||!d.ok){showDash();$('dasherr').textContent=d.error||'Could not load your account.';return;}
+ $('dasherr').textContent='';showDash();render(d);}
+$('request').onclick=e=>requestCode(e.currentTarget);
+$('resend').onclick=e=>requestCode(e.currentTarget);
+$('verify').onclick=verify;
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')verify();});
+$('email').addEventListener('keydown',e=>{if(e.key==='Enter')requestCode($('request'));});
+$('logout').onclick=async()=>{await api('/api/portal/logout',{method:'POST',body:'{}'});showLogin();};
+(async()=>{try{const{r,d}=await api('/api/portal/session');
+ if(r.ok&&d.authenticated)await load();else showLogin();}catch(e){showLogin();}})();
+</script></body></html>
