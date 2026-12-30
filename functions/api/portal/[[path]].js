@@ -205,7 +205,7 @@ async function customerData(env, email) {
       id: r.id, created_at: r.created_at,
       company: r.contractor_name || r.business_name || r.company || null,
       client_name: r.client_name || null,
-      address: r.address || r.client_address || r.property_address || null,
+      address: r.job_address || r.address || r.client_address || r.property_address || null,
       rebate_amount: r.rebate_amount ?? r.amount ?? null,
     })),
   };
