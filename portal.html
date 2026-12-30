@@ -100,7 +100,7 @@ function render(d){
  apps.forEach(a=>out.appendChild(rowsCard('Application — '+(a.name||''),[
  ['Status',a.status],['Amount requested',money(a.amount_financed||a.rebate_amount)],
  ['Rebate amount',money(a.rebate_amount)],['Home / job address',a.address],['Submitted',a.created_at]],a.status)));
- if(jobs.length){out.appendChild(el('h2','Your contractor job'));
+ apps.filter(a=>/approved|funded/i.test(a.status||'')).forEach(a=>{const P=Number(a.amount_financed||a.rebate_amount)||0;const r=0.1999/12;const m=P*r/(1-Math.pow(1+r,-24));const start=new Date(a.created_at);const grace=new Date(start.getTime()+60*864e5);const next=new Date(grace.getTime()+864e5);const fmt=d=>isNaN(d)?'—':d.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'});const auth=auths[0]||{};out.appendChild(el('h2','Your loan'));out.appendChild(rowsCard('Loan summary',[['Status',a.status],['Amount financed',money(P)],['60-day grace period ends',fmt(grace)],['Monthly payment (24 months, 19.99% APR)',money(m)],['Total of 24 payments',money(m*24)],['Interest if paid over full term',money(m*24-P)],['Amount paid to date',money(0)],['Balance',money(P)],['Next payment date',fmt(next)],['ACH / PAD authorization',auth.pad_authorization?'Yes — on file':'No'],['ACH / PAD authorized',auth.created_at||'—'],['Card payments','3.5% fee applies'],['Early payment','Pay anytime, no penalty'],['Payment history','No payments yet']],a.status));}); if(jobs.length){out.appendChild(el('h2','Your contractor job'));
  jobs.forEach(j=>out.appendChild(rowsCard(j.company||'Contractor job',[
  ['Contractor / company',j.company],['Client',j.client_name],['Job address',j.address],
  ['Rebate amount',money(j.rebate_amount)],['Created',j.created_at]])));}
